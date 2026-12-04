@@ -231,17 +231,7 @@ function Projects() {
         <SectionHeading index="02" label="SELECTED PROJECTS" title={<>Small questions.<br /><em>Useful answers.</em></>} detail="A few things I&apos;ve built while learning analytics, databases, BI, and vision." />
         <div className="project-list">
           {projects.map((project, index) => (
-            <article className="project-card reveal-item" key={project.number} style={{ '--stagger': `${index * 80}ms` } as CSSProperties}
-              onPointerMove={(event) => {
-                if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-                const rect = event.currentTarget.getBoundingClientRect()
-                event.currentTarget.style.setProperty('--tilt-x', `${((event.clientY - rect.top) / rect.height - .5) * -2}deg`)
-                event.currentTarget.style.setProperty('--tilt-y', `${((event.clientX - rect.left) / rect.width - .5) * 2}deg`)
-              }}
-              onPointerLeave={(event) => {
-                event.currentTarget.style.setProperty('--tilt-x', '0deg')
-                event.currentTarget.style.setProperty('--tilt-y', '0deg')
-              }}>
+            <article className="project-card reveal-item" key={project.number} style={{ '--stagger': `${index * 80}ms` } as CSSProperties}>
               <span className="project-hover-label" aria-hidden="true">PROJECT {project.number}</span>
               <span className="project-corner project-corner-tl" aria-hidden="true" /><span className="project-corner project-corner-tr" aria-hidden="true" /><span className="project-corner project-corner-bl" aria-hidden="true" /><span className="project-corner project-corner-br" aria-hidden="true" />
               <ProjectArtwork type={project.art} />

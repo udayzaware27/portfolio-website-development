@@ -27,14 +27,16 @@ export default function InteractiveEffects() {
     const context = canvas.getContext('2d')
     if (!context) return
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const pointer = window.matchMedia('(hover: hover) and (pointer: fine)')
     let frame = 0
     let width = 0
     let height = 0
-    let visible = true
+    let visible = !document.hidden
+    let pointerActive = false
+    let glowOpacity = 0
     const target = { x: -500, y: -500 }
     const cursor = { x: -500, y: -500 }
-    let points: { x: number; y: number; phase: number; speed: number }[] = []
+    const colors = ['255,120,46', '56,217,232', '167,139,250', '96,165,250', '255,255,255']
+    let points: { x: number; y: number; phase: number; speed: number; size: number; opacity: number; color: string; glow: boolean }[] = []
 
     function resize() {
       if (!canvas || !context) return
@@ -44,28 +46,46 @@ export default function InteractiveEffects() {
       canvas.width = width * ratio
       canvas.height = height * ratio
       context.setTransform(ratio, 0, 0, ratio, 0, 0)
-      points = Array.from({ length: Math.min(34, Math.max(14, Math.floor(width * height / 36000))) }, () => ({ x: Math.random() * width, y: Math.random() * height, phase: Math.random() * Math.PI * 2, speed: .5 + Math.random() * .6 }))
+      const count = width < 768 ? Math.min(12, Math.max(7, Math.floor(width * height / 44000))) : Math.min(34, Math.max(16, Math.floor(width * height / 30000)))
+      points = Array.from({ length: count }, (_, index) => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        phase: Math.random() * Math.PI * 2,
+        speed: .5 + Math.random() * .6,
+        size: .7 + Math.random() * 1.1,
+        opacity: .22 + Math.random() * .25,
+        color: colors[index % colors.length],
+        glow: index % 7 === 0,
+      }))
     }
     function move(event: PointerEvent) {
+      if (event.pointerType !== 'mouse') return
+      if (!pointerActive && glowOpacity < .01) {
+        cursor.x = event.clientX
+        cursor.y = event.clientY
+      }
+      pointerActive = true
       target.x = event.clientX
       target.y = event.clientY
     }
-    function leave() { target.x = -500; target.y = -500 }
+    function leave() { pointerActive = false }
     function draw(time: number) {
       if (!context) return
       context.clearRect(0, 0, width, height)
       cursor.x += (target.x - cursor.x) * .055
       cursor.y += (target.y - cursor.y) * .055
-      const glow = context.createRadialGradient(cursor.x, cursor.y, 0, cursor.x, cursor.y, 260)
-      glow.addColorStop(0, 'rgba(255,118,93,.065)')
-      glow.addColorStop(1, 'rgba(255,118,93,0)')
+      glowOpacity += ((pointerActive ? 1 : 0) - glowOpacity) * .08
+      const glow = context.createRadialGradient(cursor.x, cursor.y, 0, cursor.x, cursor.y, 60)
+      glow.addColorStop(0, `rgba(255,120,46,${.24 * glowOpacity})`)
+      glow.addColorStop(.35, `rgba(255,120,46,${.13 * glowOpacity})`)
+      glow.addColorStop(1, 'rgba(255,120,46,0)')
       context.fillStyle = glow
-      context.fillRect(0, 0, width, height)
+      context.fillRect(cursor.x - 60, cursor.y - 60, 120, 120)
       context.save()
       context.beginPath()
-      context.arc(cursor.x, cursor.y, 180, 0, Math.PI * 2)
+      context.arc(cursor.x, cursor.y, 120, 0, Math.PI * 2)
       context.clip()
-      context.strokeStyle = 'rgba(255,118,93,.035)'
+      context.strokeStyle = `rgba(255,120,46,${.025 * glowOpacity})`
       context.lineWidth = .5
       context.beginPath()
       const gridOffsetX = (cursor.x * .015) % 48
@@ -80,13 +100,20 @@ export default function InteractiveEffects() {
         const dy = point.y - cursor.y
         const distance = Math.hypot(dx, dy)
         const force = Math.max(0, 1 - distance / 180) * 12
-        return { x: point.x + Math.sin(drift) * 8 + (distance ? dx / distance * force : 0) + (cursor.x / width - .5) * 4, y: point.y + Math.cos(drift) * 8 + (distance ? dy / distance * force : 0) + (cursor.y / height - .5) * 4 }
+        return { x: point.x + Math.sin(drift) * 8 + (distance ? dx / distance * force * glowOpacity : 0), y: point.y + Math.cos(drift * .8) * 10 + (distance ? dy / distance * force * glowOpacity : 0) }
       })
       positions.forEach((point, i) => {
-        context.fillStyle = 'rgba(255,144,120,.35)'
+        const particle = points[i]
+        const opacity = particle.opacity * (.65 + .35 * Math.sin(time * .0006 * particle.speed + particle.phase))
+        context.fillStyle = `rgba(${particle.color},${opacity})`
+        if (particle.glow) {
+          context.shadowColor = `rgba(${particle.color},${opacity})`
+          context.shadowBlur = 5
+        }
         context.beginPath()
-        context.arc(point.x, point.y, 1.1, 0, Math.PI * 2)
+        context.arc(point.x, point.y, particle.size, 0, Math.PI * 2)
         context.fill()
+        context.shadowBlur = 0
         for (let j = i + 1; j < positions.length; j++) {
           const other = positions[j]
           const distance = Math.hypot(point.x - other.x, point.y - other.y)
@@ -105,7 +132,7 @@ export default function InteractiveEffects() {
     function configure() {
       cancelAnimationFrame(frame)
       context?.clearRect(0, 0, width, height)
-      if (!motion.matches && pointer.matches && visible) {
+      if (!motion.matches && visible) {
         resize()
         frame = requestAnimationFrame(draw)
       }
@@ -116,7 +143,6 @@ export default function InteractiveEffects() {
     document.addEventListener('pointerleave', leave)
     document.addEventListener('visibilitychange', visibility)
     motion.addEventListener('change', configure)
-    pointer.addEventListener('change', configure)
     configure()
     return () => {
       cancelAnimationFrame(frame)
@@ -125,7 +151,6 @@ export default function InteractiveEffects() {
       document.removeEventListener('pointerleave', leave)
       document.removeEventListener('visibilitychange', visibility)
       motion.removeEventListener('change', configure)
-      pointer.removeEventListener('change', configure)
     }
   }, [])
 

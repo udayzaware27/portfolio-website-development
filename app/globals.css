@@ -609,5 +609,5 @@ main section > :not(.hero-atmosphere), .site-footer { position: relative; z-inde
   .project-card:hover .project-art, .project-card:nth-child(even):hover .project-art { transform: perspective(1200px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); box-shadow: 0 20px 55px #0008, 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent), 0 0 24px color-mix(in srgb, var(--accent) 12%, transparent); }
   .skill-card:hover { transform: none; box-shadow: inset 0 0 25px color-mix(in srgb, var(--accent) 6%, transparent); }
 }
-@media (prefers-reduced-motion: reduce), (hover: none) { .interactive-atmosphere { display: none; } }
+@media (prefers-reduced-motion: reduce) { .interactive-atmosphere { display: none; } }
 @media (prefers-reduced-motion: reduce) { .reveal-ready { opacity: 1 !important; transform: none !important; } }

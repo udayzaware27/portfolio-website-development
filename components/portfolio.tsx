@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import { motion, useReducedMotion } from 'framer-motion'
 import IplDashboardPreview from '@/components/ipl-dashboard-preview'
+import InteractiveEffects from '@/components/interactive-effects'
 import { useEffect, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react'
 import {
   ArrowDown,
@@ -230,7 +231,19 @@ function Projects() {
         <SectionHeading index="02" label="SELECTED PROJECTS" title={<>Small questions.<br /><em>Useful answers.</em></>} detail="A few things I&apos;ve built while learning analytics, databases, BI, and vision." />
         <div className="project-list">
           {projects.map((project, index) => (
-            <article className="project-card reveal-item" key={project.number} style={{ '--stagger': `${index * 80}ms` } as CSSProperties}>
+            <article className="project-card reveal-item" key={project.number} style={{ '--stagger': `${index * 80}ms` } as CSSProperties}
+              onPointerMove={(event) => {
+                if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+                const rect = event.currentTarget.getBoundingClientRect()
+                event.currentTarget.style.setProperty('--tilt-x', `${((event.clientY - rect.top) / rect.height - .5) * -2}deg`)
+                event.currentTarget.style.setProperty('--tilt-y', `${((event.clientX - rect.left) / rect.width - .5) * 2}deg`)
+              }}
+              onPointerLeave={(event) => {
+                event.currentTarget.style.setProperty('--tilt-x', '0deg')
+                event.currentTarget.style.setProperty('--tilt-y', '0deg')
+              }}>
+              <span className="project-hover-label" aria-hidden="true">PROJECT {project.number}</span>
+              <span className="project-corner project-corner-tl" aria-hidden="true" /><span className="project-corner project-corner-tr" aria-hidden="true" /><span className="project-corner project-corner-bl" aria-hidden="true" /><span className="project-corner project-corner-br" aria-hidden="true" />
               <ProjectArtwork type={project.art} />
               <div className="project-copy">
                 <div className="project-meta"><span>{project.number} / 04</span><span>{project.category}</span></div>
@@ -259,7 +272,7 @@ function Experience() {
           <p className="experience-kicker">AI INTERNSHIP <span className="status-dot" /> COMPLETED · PUNE, INDIA</p>
           <h3>AI Intern <span>at</span><br />AI Unika Technologies Pvt. Ltd.</h3>
           <p className="experience-description">Trained and tested computer vision models for real-world monitoring tasks. My work included preparing and annotating image datasets, training detection models, and evaluating their results across PPE compliance, city monitoring, and road-defect monitoring use cases.</p>
-          <div className="experience-details"><span><Check aria-hidden="true" /> PPE detection: trained and tested safety-gear detection models</span><span><Check aria-hidden="true" /> City monitoring: developed models to detect and monitor urban scenes</span><span><Check aria-hidden="true" /> Road defects: trained and tested models to identify surface issues</span><span><Check aria-hidden="true" /> Dataset annotation, preparation & model evaluation with Python, YOLO and Roboflow</span></div>
+          <div className="experience-details"><span><Check aria-hidden="true" /> Computer vision projects involving object detection and tracking</span><span><Check aria-hidden="true" /> Image annotation, labeling and dataset preparation</span><span><Check aria-hidden="true" /> Computer vision workflows using Python, YOLO and Roboflow</span><span><Check aria-hidden="true" /> Model training, testing and dataset quality checks</span></div>
         </div>
       </article>
     </section>
@@ -456,7 +469,7 @@ function Contact() {
 }
 
 function Footer() {
-  return <footer className="site-footer page-wrap"><a className="brand" href="#home"><span className="brand-mark">uz<span>.</span></span><span className="brand-name">UDAYKUMAR Zaware</span></a><p>Built with curiosity in Pune, India.</p><a className="back-top" href="#home">BACK TO TOP <ArrowUpRight aria-hidden="true" /></a><small>© {new Date().getFullYear()} Udaykumar Zaware</small></footer>
+  return <footer className="site-footer page-wrap"><a className="brand" href="#home"><span className="brand-mark">uz<span>.</span></span><span className="brand-name">UDAYKUMAR Zaware</span></a><p>Built with curiosity in Pune, India. <a href="/resume.pdf" download>Download résumé</a></p><a className="back-top" href="#home">BACK TO TOP <ArrowUpRight aria-hidden="true" /></a><small>© {new Date().getFullYear()} Udaykumar Zaware</small></footer>
 }
 
 export default function Portfolio() {
@@ -499,5 +512,5 @@ export default function Portfolio() {
     }
   }, [])
 
-  return <><Header /><main><Hero /><About /><Projects /><Experience /><Skills /><Education /><Contact /></main><Footer /></>
+  return <><InteractiveEffects /><Header /><main><Hero /><About /><Projects /><Experience /><Skills /><Education /><Contact /></main><Footer /></>
 }

@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import { motion, useReducedMotion } from 'framer-motion'
 import IplDashboardPreview from '@/components/ipl-dashboard-preview'
 import { useEffect, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react'
 import {
@@ -27,6 +28,19 @@ const profile = {
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState('')
+  const reducedMotion = useReducedMotion()
+
+  useEffect(() => {
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('main section[id]'))
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setActiveSection(entry.target.id)
+      })
+    }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 })
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     function closeOnEscape(event: KeyboardEvent) {
@@ -45,12 +59,12 @@ function Header() {
       <nav id="primary-navigation" className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
         <div className="nav-group nav-group-left">
           {leftNavigation.map((item) => (
-            <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenuOpen(false)}>{item}</a>
+            <a key={item} href={`#${item.toLowerCase()}`} aria-current={activeSection === item.toLowerCase() ? 'location' : undefined} onClick={() => setMenuOpen(false)}>{item}{activeSection === item.toLowerCase() && <motion.span className="nav-active-indicator" layoutId={reducedMotion ? undefined : 'nav-indicator'} transition={{ duration: reducedMotion ? 0 : 0.3 }} aria-hidden="true" />}</a>
           ))}
         </div>
         <div className="nav-group nav-group-right">
           {rightNavigation.map((item) => (
-            <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenuOpen(false)}>{item}</a>
+            <a key={item} href={`#${item.toLowerCase()}`} aria-current={activeSection === item.toLowerCase() ? 'location' : undefined} onClick={() => setMenuOpen(false)}>{item}{activeSection === item.toLowerCase() && <motion.span className="nav-active-indicator" layoutId={reducedMotion ? undefined : 'nav-indicator'} transition={{ duration: reducedMotion ? 0 : 0.3 }} aria-hidden="true" />}</a>
           ))}
           <a className="nav-resume" href="#contact" onClick={() => setMenuOpen(false)}>Let&apos;s connect <ArrowUpRight aria-hidden="true" /></a>
         </div>
@@ -77,6 +91,7 @@ function Header() {
 function Hero() {
   return (
     <section className="hero page-wrap" id="home">
+      <div className="hero-atmosphere" aria-hidden="true"><span /><span /><span /><span /><span /><span /></div>
       <div className="hero-copy">
         <p className="eyebrow"><span className="eyebrow-mark" /> COMPUTER ENGINEERING STUDENT</p>
         <h1>Hi, I&apos;m<br /><em>Udaykumar</em><br /><em>Zaware.</em></h1>
@@ -202,6 +217,7 @@ function ProjectArtwork({ type }: { type: string }) {
   return (
     <div className="project-art" aria-hidden="true">
       <Image src={visual.src} alt="" fill sizes="(max-width: 760px) 100vw, 50vw" className="project-photo" />
+      {type === 'vision' && <div className="vision-tracking" aria-hidden="true"><span className="vision-box vision-box-one" /><span className="vision-box vision-box-two" /><span className="vision-scan" /></div>}
       <span className="project-art-label">{visual.label}</span>
     </div>
   )
@@ -238,11 +254,11 @@ function Experience() {
     <section className="experience section-space page-wrap" id="experience">
       <SectionHeading index="03" label="LEARNING IN PRACTICE" title={<>A first step into <em>AI.</em></>} detail="Hands-on computer vision experience at AI Unika Technologies." />
       <article className="experience-card reveal-item">
-        <div className="experience-date">MAY 2026 <span>—</span> PRESENT</div>
+        <div className="experience-date">23 MAY 2026 <span>—</span> 30 NOVEMBER 2026</div>
         <div className="experience-main">
-          <p className="experience-kicker">AI INTERNSHIP <span className="status-dot" /> PUNE, INDIA</p>
-          <h3>AI Intern <span>at</span><br />AI Unika Technologies</h3>
-          <p className="experience-description">Training and testing computer vision models for real-world monitoring tasks. My work includes preparing and annotating image datasets, training detection models, and evaluating their results across PPE compliance, city monitoring, and road-defect monitoring use cases.</p>
+          <p className="experience-kicker">AI INTERNSHIP <span className="status-dot" /> COMPLETED · PUNE, INDIA</p>
+          <h3>AI Intern <span>at</span><br />AI Unika Technologies Pvt. Ltd.</h3>
+          <p className="experience-description">Trained and tested computer vision models for real-world monitoring tasks. My work included preparing and annotating image datasets, training detection models, and evaluating their results across PPE compliance, city monitoring, and road-defect monitoring use cases.</p>
           <div className="experience-details"><span><Check aria-hidden="true" /> PPE detection: trained and tested safety-gear detection models</span><span><Check aria-hidden="true" /> City monitoring: developed models to detect and monitor urban scenes</span><span><Check aria-hidden="true" /> Road defects: trained and tested models to identify surface issues</span><span><Check aria-hidden="true" /> Dataset annotation, preparation & model evaluation with Python, YOLO and Roboflow</span></div>
         </div>
       </article>

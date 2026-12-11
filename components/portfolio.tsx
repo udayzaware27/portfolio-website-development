@@ -103,7 +103,7 @@ function Hero() {
         <div className="hero-actions">
           <a className="button button-primary" href="#projects">See my work <ArrowDownRight aria-hidden="true" /></a>
           <a className="button button-outline" href="#contact">Get in touch <ArrowUpRight aria-hidden="true" /></a>
-          <a className="button button-text" href="https://drive.google.com/file/d/11wCSSbmobhnm0y3DqAI-Sk2cBXSA90my/view?usp=sharing" target="_blank" rel="noreferrer">View résumé <ArrowUpRight aria-hidden="true" /></a>
+          <a className="button button-outline resume-button" href="https://drive.google.com/file/d/11wCSSbmobhnm0y3DqAI-Sk2cBXSA90my/view?usp=sharing" target="_blank" rel="noreferrer" aria-label="View résumé (opens in a new tab)">View résumé <ArrowUpRight aria-hidden="true" /></a>
         </div>
       </div>
       <div className="hero-visual-wrap">

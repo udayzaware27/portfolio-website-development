@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { motion, useReducedMotion } from 'framer-motion'
 import IplDashboardPreview from '@/components/ipl-dashboard-preview'
 import InteractiveEffects from '@/components/interactive-effects'
+import GitHubDashboard from '@/components/github-dashboard'
 import { useEffect, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react'
 import {
   ArrowDown,
@@ -71,7 +72,7 @@ function Header() {
   }, [menuOpen])
 
   const leftNavigation = ['About', 'Experience', 'Projects']
-  const rightNavigation = ['Skills', 'Education', 'Contact']
+  const rightNavigation = ['GitHub', 'Skills', 'Education', 'Contact']
 
   return (
     <header className="site-header">
@@ -328,7 +329,7 @@ function Skills() {
   return (
     <section className="skills section-space" id="skills">
       <div className="page-wrap">
-        <SectionHeading index="04" label="TOOLS I REACH FOR" title={<>A growing <em>toolkit.</em></>} detail="Eight practical skill areas, from data analysis and dashboards to computer vision." />
+        <SectionHeading index="05" label="TOOLS I REACH FOR" title={<>A growing <em>toolkit.</em></>} detail="Eight practical skill areas, from data analysis and dashboards to computer vision." />
         <div className="skill-grid">
           {skillGroups.map((group, index) => (
             <article className="skill-card reveal-item" key={group.name} style={{ '--stagger': `${index * 90}ms` } as CSSProperties}>
@@ -353,7 +354,7 @@ const certifications = [
 function Education() {
   return (
     <section className="education section-space page-wrap" id="education">
-      <SectionHeading index="05" label="EDUCATION & COURSES" title={<>Learning is the <em>long game.</em></>} />
+      <SectionHeading index="06" label="EDUCATION & COURSES" title={<>Learning is the <em>long game.</em></>} />
       <div className="education-grid">
         <div className="education-list">
           <article className="education-item reveal-item"><span className="education-years">2023 — 2027</span><div><span className="education-type">BACHELOR OF ENGINEERING</span><h3>Computer Engineering</h3><p>Modern Education Society&apos;s Wadia College of Engineering, Pune</p><small>Savitribai Phule Pune University</small></div></article>
@@ -426,7 +427,7 @@ function Contact() {
       <div className="page-wrap contact-inner">
         <div className="contact-summary">
           <div className="contact-copy reveal-item">
-            <p className="section-label"><span>06</span><i /> SAY HELLO</p>
+            <p className="section-label"><span>07</span><i /> SAY HELLO</p>
             <h2>Have a good<br />question? <em>Let&apos;s talk.</em></h2>
             <p>I&apos;m open to conversations about data, practical AI, internships, and projects worth learning from.</p>
           </div>
@@ -548,5 +549,5 @@ export default function Portfolio() {
     }
   }, [])
 
-  return <><InteractiveEffects /><Header /><main id="main-content"><Hero /><About /><Projects /><Experience /><Skills /><Education /><Contact /></main><Footer /></>
+  return <><InteractiveEffects /><Header /><main id="main-content"><Hero /><About /><Projects /><Experience /><GitHubDashboard /><Skills /><Education /><Contact /></main><Footer /></>
 }

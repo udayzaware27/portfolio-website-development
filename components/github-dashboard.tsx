@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState, type CSSProperties } from 'react'
-import { ArrowUpRight, GitBranch, GitCommitHorizontal, Star, Users } from 'lucide-react'
+import { ArrowUpRight, GitBranch, GitCommitHorizontal, RefreshCw, Star, Users } from 'lucide-react'
 import type { GitHubActivity, GitHubContribution, GitHubRepository } from '@/lib/github'
 
 const languageColors = ['#ff765d', '#ffb08a', '#b69cff', '#f4c95d', '#f2a1a1']
@@ -112,7 +112,15 @@ function ContributionCalendar({ data }: { data: GitHubActivity }) {
   )
 }
 
-function GitHubDashboardContent({ data }: { data: GitHubActivity }) {
+function GitHubDashboardContent({
+  data,
+  isRefreshing,
+  onRefresh,
+}: {
+  data: GitHubActivity
+  isRefreshing: boolean
+  onRefresh: () => void
+}) {
   const totalLanguageRepositories = data.languages.reduce((total, language) => total + language.repositories, 0)
   let languageStart = 0
   const languageSegments = data.languages.map((language, index) => {
@@ -134,7 +142,20 @@ function GitHubDashboardContent({ data }: { data: GitHubActivity }) {
           <h3>{data.profile.name}</h3>
           <a href={data.profile.url} target="_blank" rel="noreferrer">@{data.profile.login} <ArrowUpRight aria-hidden="true" /></a>
         </div>
-        <span className="github-live-indicator"><i /> PUBLIC PROFILE</span>
+        <div className="github-profile-tools">
+          <span className="github-live-indicator" aria-live="polite"><i />{isRefreshing ? 'UPDATING' : 'AUTO · 5 MIN'}</span>
+          <button
+            className="github-refresh-button"
+            type="button"
+            onClick={onRefresh}
+            disabled={isRefreshing}
+            aria-label={isRefreshing ? 'Updating GitHub activity' : 'Refresh GitHub activity'}
+            title="Refresh GitHub activity now"
+          >
+            <RefreshCw className={isRefreshing ? 'is-spinning' : undefined} aria-hidden="true" />
+            <span>Refresh</span>
+          </button>
+        </div>
       </div>
 
       <div className="github-stat-grid">
@@ -194,23 +215,56 @@ function GitHubDashboardContent({ data }: { data: GitHubActivity }) {
 export default function GitHubDashboard() {
   const [data, setData] = useState<GitHubActivity | null>(null)
   const [error, setError] = useState(false)
-  const [attempt, setAttempt] = useState(0)
+  const [refreshError, setRefreshError] = useState(false)
+  const [isRefreshing, setIsRefreshing] = useState(false)
+  const [refreshKey, setRefreshKey] = useState(0)
+  const [forceRefresh, setForceRefresh] = useState(false)
+
+  function refreshActivity() {
+    setError(false)
+    setRefreshError(false)
+    setIsRefreshing(true)
+    setForceRefresh(true)
+    setRefreshKey(value => value + 1)
+  }
 
   useEffect(() => {
     const controller = new AbortController()
 
-    fetch('/api/github-activity', { signal: controller.signal })
-      .then(async response => {
+    async function loadActivity() {
+      try {
+        const response = await fetch(`/api/github-activity${forceRefresh ? '?fresh=1' : ''}`, {
+          cache: 'no-store',
+          signal: controller.signal,
+        })
         if (!response.ok) throw new Error('GitHub activity could not be loaded.')
-        return response.json() as Promise<GitHubActivity>
-      })
-      .then(setData)
-      .catch(() => {
-        if (!controller.signal.aborted) setError(true)
-      })
+        const activity = await response.json() as GitHubActivity
+        setData(activity)
+        setError(false)
+        setRefreshError(false)
+      } catch {
+        if (!controller.signal.aborted) {
+          setError(true)
+          setRefreshError(true)
+        }
+      } finally {
+        if (!controller.signal.aborted) setIsRefreshing(false)
+      }
+    }
 
-    return () => controller.abort()
-  }, [attempt])
+    setIsRefreshing(true)
+    void loadActivity()
+    const refreshTimer = window.setInterval(() => {
+      setIsRefreshing(true)
+      setForceRefresh(false)
+      setRefreshKey(value => value + 1)
+    }, 5 * 60 * 1000)
+
+    return () => {
+      window.clearInterval(refreshTimer)
+      controller.abort()
+    }
+  }, [forceRefresh, refreshKey])
 
   return (
     <section className="github-section section-space" id="github">
@@ -223,17 +277,20 @@ export default function GitHubDashboard() {
           </div>
         </div>
         {data ? (
-          <GitHubDashboardContent data={data} />
+          <GitHubDashboardContent data={data} isRefreshing={isRefreshing} onRefresh={refreshActivity} />
         ) : error ? (
           <div className="github-load-state github-depth-card" role="alert">
             <GitBranch aria-hidden="true" />
             <p>GitHub activity is temporarily unavailable.</p>
-            <button type="button" onClick={() => { setError(false); setAttempt(value => value + 1) }}>Try again</button>
+            <button type="button" onClick={refreshActivity}>Try again</button>
           </div>
         ) : (
           <div className="github-loading-state" aria-busy="true" aria-label="Loading GitHub activity">
             <div /><div /><div /><div />
           </div>
+        )}
+        {data && refreshError && (
+          <p className="github-refresh-error" role="status">Could not refresh right now; showing the last loaded data.</p>
         )}
         {data && (
           <div className="github-profile-footer reveal-item">

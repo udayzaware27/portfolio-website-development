@@ -673,6 +673,15 @@ main { perspective: 1600px; perspective-origin: 50% 35%; }
 .github-profile-row > div > a svg { width: 12px; height: 12px; }
 .github-live-indicator { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; color: var(--muted); font-family: 'SFMono-Regular', Consolas, monospace; font-size: 8px; letter-spacing: .12em; }
 .github-live-indicator i { width: 7px; height: 7px; border-radius: 50%; background: var(--github-accent); box-shadow: 0 0 12px color-mix(in srgb, var(--github-accent) 65%, transparent); }
+.github-profile-tools { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.github-profile-tools .github-live-indicator { margin-left: 0; }
+.github-refresh-button { display: inline-flex; min-height: 32px; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; border: 1px solid color-mix(in srgb, var(--github-accent) 36%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--github-accent) 7%, transparent); color: var(--github-accent-soft); font-size: 9px; font-weight: 650; cursor: pointer; transition: background .2s ease, border-color .2s ease, opacity .2s ease; }
+.github-refresh-button:hover:not(:disabled) { border-color: var(--github-accent); background: color-mix(in srgb, var(--github-accent) 14%, transparent); }
+.github-refresh-button:disabled { opacity: .7; cursor: wait; }
+.github-refresh-button svg { width: 13px; height: 13px; }
+.github-refresh-button svg.is-spinning { animation: github-refresh-spin .8s linear infinite; }
+.github-refresh-error { margin: 0 0 14px; color: var(--github-accent-soft); font-size: 10px; }
+@keyframes github-refresh-spin { to { transform: rotate(360deg); } }
 .github-stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
 .github-depth-card { position: relative; isolation: isolate; overflow: hidden; border: 1px solid #293345; border-radius: 19px; background: linear-gradient(145deg, #151b28, #0d111a 78%); box-shadow: 0 18px 38px #0005, inset 0 1px #ffffff0a; transform-style: preserve-3d; transition: transform .4s cubic-bezier(.2,.8,.2,1), border-color .35s ease, box-shadow .4s ease; }
 .github-depth-card::before { position: absolute; z-index: -1; inset: 0; background: radial-gradient(ellipse at 5% 0%, color-mix(in srgb, var(--github-accent) 7%, transparent), transparent 68%); content: ''; pointer-events: none; }
@@ -755,7 +764,10 @@ main { perspective: 1600px; perspective-origin: 50% 35%; }
 }
 @media (max-width: 540px) {
   .github-profile-row { gap: 10px; }
+  .github-profile-tools { gap: 7px; }
   .github-live-indicator { font-size: 7px; }
+  .github-refresh-button { width: 32px; padding: 0; }
+  .github-refresh-button > span { display: none; }
   .github-stat-card { min-height: 86px; padding: 14px; }
   .github-stat-card > span { font-size: 10px; }
   .github-feature-grid { gap: 11px; }

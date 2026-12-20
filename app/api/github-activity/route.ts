@@ -3,13 +3,9 @@ import type { GitHubActivity, GitHubContribution, GitHubRepository } from '@/lib
 export const runtime = 'nodejs'
 
 const username = 'udayzaware27'
-const requestOptions = {
-  headers: {
-    Accept: 'application/vnd.github+json',
-    'X-GitHub-Api-Version': '2022-11-28',
-  },
-  next: { revalidate: 3600 },
-  signal: AbortSignal.timeout(10000),
+const requestHeaders = {
+  Accept: 'application/vnd.github+json',
+  'X-GitHub-Api-Version': '2022-11-28',
 }
 
 interface GitHubProfileResponse {
@@ -46,12 +42,18 @@ function toRepository(repository: GitHubRepositoryResponse): GitHubRepository {
   }
 }
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
+    const forceRefresh = new URL(request.url).searchParams.get('fresh') === '1'
+    const options = {
+      headers: forceRefresh ? { ...requestHeaders, 'Cache-Control': 'no-cache' } : requestHeaders,
+      signal: AbortSignal.timeout(10000),
+      ...(forceRefresh ? { cache: 'no-store' as const } : { next: { revalidate: 300 } }),
+    }
     const [profileResponse, repositoriesResponse, contributionsResponse] = await Promise.all([
-      fetch(`https://api.github.com/users/${username}`, requestOptions),
-      fetch(`https://api.github.com/users/${username}/repos?per_page=100&sort=pushed`, requestOptions),
-      fetch(`https://github-contributions-api.jogruber.de/v4/${username}?y=last`, requestOptions),
+      fetch(`https://api.github.com/users/${username}`, options),
+      fetch(`https://api.github.com/users/${username}/repos?per_page=100&sort=pushed`, options),
+      fetch(`https://github-contributions-api.jogruber.de/v4/${username}?y=last`, options),
     ])
 
     if (!profileResponse.ok || !repositoriesResponse.ok || !contributionsResponse.ok) {

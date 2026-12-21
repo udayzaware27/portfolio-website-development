@@ -4,7 +4,7 @@ import { useEffect, useState, type CSSProperties } from 'react'
 import { ArrowUpRight, GitBranch, GitCommitHorizontal, RefreshCw, Star, Users } from 'lucide-react'
 import type { GitHubActivity, GitHubContribution, GitHubRepository } from '@/lib/github'
 
-const languageColors = ['#ff765d', '#ffb08a', '#b69cff', '#f4c95d', '#f2a1a1']
+const languageColors = ['#8beb5f', '#eef1f5', '#9ba3ae', '#b8e69f', '#252c35']
 
 function getWeeks(contributions: GitHubContribution[]) {
   if (!contributions.length) return []
@@ -234,7 +234,6 @@ export default function GitHubDashboard() {
     async function loadActivity() {
       try {
         const response = await fetch(`/api/github-activity${forceRefresh ? '?fresh=1' : ''}`, {
-          cache: 'no-store',
           signal: controller.signal,
         })
         if (!response.ok) throw new Error('GitHub activity could not be loaded.')

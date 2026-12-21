@@ -31,7 +31,7 @@ export default function InteractiveEffects() {
     let width = 0
     let height = 0
     let visible = !document.hidden
-    const colors = ['255,120,46', '56,217,232', '167,139,250', '96,165,250', '255,255,255']
+    const colors = ['139,235,95', '238,241,245', '155,163,174']
     let points: { x: number; y: number; phase: number; speed: number; size: number; opacity: number; color: string; glow: boolean }[] = []
 
     function resize() {
@@ -77,7 +77,7 @@ export default function InteractiveEffects() {
           const other = positions[j]
           const distance = Math.hypot(point.x - other.x, point.y - other.y)
           if (distance < 115) {
-            context.strokeStyle = `rgba(255,118,93,${(1 - distance / 115) * .11})`
+            context.strokeStyle = `rgba(139,235,95,${(1 - distance / 115) * .11})`
             context.lineWidth = .6
             context.beginPath()
             context.moveTo(point.x, point.y)

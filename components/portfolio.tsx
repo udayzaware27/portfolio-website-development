@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import dynamic from 'next/dynamic'
 import { motion, useReducedMotion } from 'framer-motion'
 import IplDashboardPreview from '@/components/ipl-dashboard-preview'
 import InteractiveEffects from '@/components/interactive-effects'
@@ -16,12 +17,16 @@ import {
   Eye,
   FileText,
   Mail,
-  MapPin,
   Menu,
   Phone,
   Send,
   X,
 } from 'lucide-react'
+
+const Hero3DScene = dynamic(() => import('@/components/hero-3d-scene'), {
+  ssr: false,
+  loading: () => <div className="hero-scene-loading" role="status">Loading interactive data field…</div>,
+})
 
 const profile = {
   github: 'https://github.com/udayzaware27',
@@ -115,7 +120,7 @@ function Hero() {
       <div className="hero-atmosphere" aria-hidden="true"><span /><span /><span /><span /><span /><span /></div>
       <div className="hero-copy">
         <p className="eyebrow"><span className="eyebrow-mark" /> COMPUTER ENGINEERING STUDENT</p>
-        <h1>Hi, I&apos;m<br /><em>Udaykumar</em><br /><em>Zaware.</em></h1>
+        <h1 className="font-serif">Hi, I&apos;m<br /><em>Udaykumar</em><br /><em>Zaware.</em></h1>
         <h2 className="hero-role">Data Analytics <span>·</span> AI &amp; Computer Vision</h2>
         <p className="hero-intro">
           I turn raw data into clear insights and practical dashboards. I also work on computer vision projects involving image annotation, detection, tracking, and model evaluation.
@@ -127,24 +132,7 @@ function Hero() {
         </div>
       </div>
       <div className="hero-visual-wrap">
-        <article className="profile-card">
-          <div className="profile-summary">
-            <div className="profile-monogram" aria-hidden="true">UZ</div>
-            <div className="profile-copy">
-              <h2>Udaykumar Zaware</h2>
-              <p>Computer Engineering Student</p>
-              <span className="profile-location"><MapPin aria-hidden="true" />Pune, India</span>
-            </div>
-          </div>
-          <div className="code-card" aria-label="A snapshot of my work">
-            <div className="code-titlebar"><span className="window-dots"><i /><i /><i /></span><span>about-me.js</span><span className="code-titlebar-note">A QUICK INTRO</span></div>
-            <pre><code><span className="code-keyword">const</span> profile = {'{'}<br />  name: <span className="code-string">&quot;Udaykumar Nandkumar Zaware&quot;</span>,<br />  location: <span className="code-string">&quot;Pune, India&quot;</span>,<br />  technologies: [<br />    <span className="code-string">&quot;SQL&quot;</span>, <span className="code-string">&quot;Power BI&quot;</span>, <span className="code-string">&quot;Python&quot;</span>,<br />    <span className="code-string">&quot;Pandas&quot;</span>, <span className="code-string">&quot;YOLO&quot;</span>, <span className="code-string">&quot;OpenCV&quot;</span>,<br />    <span className="code-string">&quot;Power Query&quot;</span>, <span className="code-string">&quot;NumPy&quot;</span><br />  ]<br />{'}'}</code></pre>
-          </div>
-          <div className="profile-links">
-            <a href={profile.github} target="_blank" rel="noreferrer"><span>GitHub</span><ArrowUpRight aria-hidden="true" /></a>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer"><span>LinkedIn</span><ArrowUpRight aria-hidden="true" /></a>
-          </div>
-        </article>
+        <Hero3DScene />
       </div>
       <a className="hero-scroll" href="#about"><span>SCROLL TO EXPLORE</span><ArrowDown aria-hidden="true" /></a>
       <span className="hero-index">PORTFOLIO <b>·</b> 2026</span>

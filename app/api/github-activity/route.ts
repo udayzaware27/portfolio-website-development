@@ -45,16 +45,32 @@ function toRepository(repository: GitHubRepositoryResponse): GitHubRepository {
 export async function GET(request: Request) {
   try {
     const forceRefresh = new URL(request.url).searchParams.get('fresh') === '1'
-    const options = {
-      headers: forceRefresh ? { ...requestHeaders, 'Cache-Control': 'no-cache' } : requestHeaders,
-      signal: AbortSignal.timeout(10000),
-      ...(forceRefresh ? { cache: 'no-store' as const } : { next: { revalidate: 300 } }),
+    const fetchProviders = (refresh: boolean) => {
+      const options = {
+        headers: refresh ? { ...requestHeaders, 'Cache-Control': 'no-cache' } : requestHeaders,
+        signal: AbortSignal.timeout(10000),
+        ...(refresh ? { cache: 'no-store' as const } : { next: { revalidate: 300 } }),
+      }
+
+      return Promise.all([
+        fetch(`https://api.github.com/users/${username}`, options),
+        fetch(`https://api.github.com/users/${username}/repos?per_page=100&sort=pushed`, options),
+        fetch(`https://github-contributions-api.jogruber.de/v4/${username}?y=last`, options),
+      ])
     }
-    const [profileResponse, repositoriesResponse, contributionsResponse] = await Promise.all([
-      fetch(`https://api.github.com/users/${username}`, options),
-      fetch(`https://api.github.com/users/${username}/repos?per_page=100&sort=pushed`, options),
-      fetch(`https://github-contributions-api.jogruber.de/v4/${username}?y=last`, options),
-    ])
+
+    let providerResponses: [Response, Response, Response]
+    try {
+      providerResponses = await fetchProviders(forceRefresh)
+      if (forceRefresh && providerResponses.some(response => !response.ok)) {
+        providerResponses = await fetchProviders(false)
+      }
+    } catch (error) {
+      if (!forceRefresh) throw error
+      providerResponses = await fetchProviders(false)
+    }
+
+    const [profileResponse, repositoriesResponse, contributionsResponse] = providerResponses
 
     if (!profileResponse.ok || !repositoriesResponse.ok || !contributionsResponse.ok) {
       console.error('GitHub activity provider returned an unsuccessful response.', {

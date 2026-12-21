@@ -4,7 +4,7 @@ import { useEffect, useState, type CSSProperties } from 'react'
 import { ArrowUpRight, GitBranch, GitCommitHorizontal, RefreshCw, Star, Users } from 'lucide-react'
 import type { GitHubActivity, GitHubContribution, GitHubRepository } from '@/lib/github'
 
-const languageColors = ['#8beb5f', '#eef1f5', '#9ba3ae', '#b8e69f', '#252c35']
+const languageColors = ['#FF782E', '#F5F5F5', '#A0A7AE', '#FF9B54', '#292E33']
 
 function getWeeks(contributions: GitHubContribution[]) {
   if (!contributions.length) return []

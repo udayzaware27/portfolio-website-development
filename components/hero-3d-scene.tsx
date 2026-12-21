@@ -7,7 +7,7 @@ import { OrbitControls } from '@react-three/drei'
 import { MathUtils, type Group } from 'three'
 import { Pause, Play, RotateCcw } from 'lucide-react'
 
-const accent = '#8beb5f'
+const accent = '#FF782E'
 const barHeights = [0.42, 0.68, 0.52, 0.94, 0.73, 1.08, 0.8]
 const fallbackPoints = Array.from({ length: 76 }, (_, index) => {
   const angle = index * 2.39996
@@ -126,7 +126,7 @@ function DataField({ autoRotate }: { autoRotate: boolean }) {
       </points>
       <mesh rotation={[0.76, 0.15, 0.3]}>
         <torusGeometry args={[1.5, 0.009, 8, 160]} />
-        <meshBasicMaterial color="#eef1f5" transparent opacity={0.38} />
+        <meshBasicMaterial color="#F5F5F5" transparent opacity={0.38} />
       </mesh>
       <mesh rotation={[1.12, -0.4, -0.15]}>
         <torusGeometry args={[1.76, 0.006, 8, 160]} />
@@ -140,8 +140,8 @@ function DataField({ autoRotate }: { autoRotate: boolean }) {
         <mesh key={index} position={[(index - 3) * 0.22, -1.56 + height / 2, 0.12]}>
           <boxGeometry args={[0.13, height, 0.12]} />
           <meshStandardMaterial
-            color={index === 3 ? accent : '#9ba3ae'}
-            emissive={index === 3 ? accent : '#9ba3ae'}
+            color={index === 3 ? accent : '#A0A7AE'}
+            emissive={index === 3 ? accent : '#A0A7AE'}
             emissiveIntensity={index === 3 ? 0.42 : 0.06}
             metalness={0.62}
             roughness={0.32}
@@ -183,7 +183,7 @@ export default function Hero3DScene() {
             <Canvas camera={{ position: [0, 0, 6.2], fov: 36 }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: true }}>
               <ambientLight intensity={0.9} />
               <pointLight position={[3, 2, 4]} color={accent} intensity={18} />
-              <pointLight position={[-4, -2, -3]} color="#eef1f5" intensity={8} />
+              <pointLight position={[-4, -2, -3]} color="#F5F5F5" intensity={8} />
               <DataField autoRotate={autoRotate} />
               <OrbitControls enablePan={false} enableZoom={false} rotateSpeed={0.65} />
             </Canvas>

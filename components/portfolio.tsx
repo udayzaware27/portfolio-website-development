@@ -118,12 +118,12 @@ function Hero() {
         <h1>Hi, I&apos;m<br /><em>Udaykumar</em><br /><em>Zaware.</em></h1>
         <h2 className="hero-role">Data Analytics <span>·</span> AI &amp; Computer Vision</h2>
         <p className="hero-intro">
-          I turn raw data into clear insights and practical dashboards. I also develop Computer Vision solutions involving object detection, tracking, model training, and evaluation using Python, openCV and YOLO.
+          I specialize in transforming raw data into meaningful insights and interactive dashboards. I also develop Computer Vision solutions using Python, OpenCV, and YOLO, focusing on object detection, tracking, model training, and evaluation. I enjoy combining analytical thinking with AI to build practical, data-driven solutions.
         </p>
         <div className="hero-actions">
           <a className="button button-primary" href="#projects">See my work <ArrowDownRight aria-hidden="true" /></a>
           <a className="button button-outline" href="#contact">Get in touch <ArrowUpRight aria-hidden="true" /></a>
-          <a className="button button-resume" href="https://drive.google.com/file/d/11wCSSbmobhnm0y3DqAI-Sk2cBXSA90my/view?usp=sharing" target="_blank" rel="noopener noreferrer"><FileText aria-hidden="true" /> View résumé <ArrowUpRight aria-hidden="true" /></a>
+          <a className="button button-resume" href="https://drive.google.com/file/d/11wCSSbmobhnm0y3DqAI-Sk2cBXSA90my/view?usp=sharing" target="_blank" rel="noopener noreferrer"><FileText aria-hidden="true" /> Resume <ArrowUpRight aria-hidden="true" /></a>
         </div>
       </div>
       <div className="hero-visual-wrap">
@@ -138,7 +138,7 @@ function Hero() {
           </div>
           <div className="code-card" aria-label="A snapshot of my work">
             <div className="code-titlebar"><span className="window-dots"><i /><i /><i /></span><span>about-me.js</span><span className="code-titlebar-note">A QUICK INTRO</span></div>
-            <pre><code><span className="code-keyword">const</span> profile = {'{'}<br />  name: <span className="code-string">&quot;Udaykumar Nandkumar Zaware&quot;</span>,<br />  location: <span className="code-string">&quot;Pune, India&quot;</span>,<br />  technologies: [<br />    <span className="code-string">&quot;SQL&quot;</span>, <span className="code-string">&quot;Power BI&quot;</span>, <span className="code-string">&quot;Python&quot;</span>,<br />    <span className="code-string">&quot;Pandas&quot;</span>, <span className="code-string">&quot;YOLO&quot;</span>, <span className="code-string">&quot;OpenCV&quot;</span>,<br />    <span className="code-string">&quot;ML Fundamentals&quot;</span>, <span className="code-string">&quot;NumPy&quot;</span><br />  ]<br />{'}'}</code></pre>
+            <pre><code><span className="code-keyword">const</span> profile = {'{'}<br />  name: <span className="code-string">&quot;Udaykumar Nandkumar Zaware&quot;</span>,<br />  location: <span className="code-string">&quot;Pune, India&quot;</span>,<br />  technologies: [<br />    <span className="code-string">&quot;SQL&quot;</span>, <span className="code-string">&quot;Power BI&quot;</span>, <span className="code-string">&quot;Python&quot;</span>,<br />    <span className="code-string">&quot;ML Fundamentals&quot;</span>, <span className="code-string">&quot;YOLO&quot;</span>, <span className="code-string">&quot;OpenCV&quot;</span>,<br />    <span className="code-string">&quot;Pandas&quot;</span>, <span className="code-string">&quot;NumPy&quot;</span><br /> <span className="code-string">&quot;Matplotlib&quot;</span>  ]<br />{'}'}</code></pre>
           </div>
           <div className="profile-links">
             <a href={profile.github} target="_blank" rel="noreferrer"><span>GitHub</span><ArrowUpRight aria-hidden="true" /></a>
@@ -162,8 +162,8 @@ function SectionHeading({ index, label, title, detail }: { index: string; label:
 }
 
 const focusAreas = [
-  { icon: <Database aria-hidden="true" />, title: 'Analytics & BI', text: 'Clean, query, and shape data into dashboards and clear business takeaways.' },
-  { icon: <Eye aria-hidden="true" />, title: 'Computer Vision', text: 'Build hands-on experience with image annotation, object detection, tracking, and counting using computer-vision tools.' }
+  { icon: <Database aria-hidden="true" />, title: 'Data Analysis & BI', text: 'Clean, query, and shape data into dashboards and clear business takeaways.' },
+  { icon: <Eye aria-hidden="true" />, title: 'AI & Computer Vision', text: 'Build hands-on experience with image labelling, object detection, tracking, and counting using computer-vision tools.' }
 ]
 
 function About() {
@@ -173,8 +173,9 @@ function About() {
       <div className="about-grid">
         <div className="about-copy reveal-item">
           <p className="about-lede">The interesting work often happens between the data and the decision.</p>
-          <p>I&apos;m studying Computer Engineering at Modern Education Society&apos;s Wadia College of Engineering in Pune, graduating in 2027. I enjoy practical problems: cleaning and exploring data, creating measurable KPIs, and presenting results in dashboards.</p>
-          <p>My experience also extends into Python and computer vision, including NumPy, Pandas, OpenCV, YOLO, Roboflow, image annotation, dataset preparation, and model evaluation.</p>
+          <p>I&apos;m a Computer Engineering student at Modern Education Society's Wadia College of Engineering, Pune, graduating in 2027. I enjoy solving practical problems through data analysis, from cleaning and exploring datasets to developing meaningful KPIs and building interactive dashboards that turn complex information into clear, actionable insights.
+
+My experience also extends to Artificial Intelligence and Computer Vision, where I work with Python, NumPy, Pandas, OpenCV, and YOLO. I'm interested in developing practical solutions involving object detection, tracking, dataset preparation, model training, and evaluation using tools such as Roboflow.</p>
           <a className="inline-link" href="#experience">See what I&apos;m learning <ArrowRight aria-hidden="true" /></a>
         </div>
         <div className="focus-list">
@@ -200,23 +201,25 @@ const projects = [
     tools: ['Excel', 'Power Query', 'Pivot Tables'], href: 'https://github.com/udayzaware27/EXCEL-End-To-End-Dashboard', art: 'sales',
   },
   {
-    number: '02', category: 'SQL / DATA MODELLING', title: 'Online bookstore analysis',
-    description: 'A PostgreSQL case study exploring bookstore customers, orders, and revenue.',
-    approach: 'Joins, subqueries, and aggregates answer practical business questions.',
-    tools: ['PostgreSQL', 'SQL', 'Subqueries'], href: 'https://github.com/udayzaware27/SQL_Online_Bookstore_Analysis', art: 'database',
-  },
-  {
-    number: '03', category: 'BUSINESS INTELLIGENCE', title: 'IPL data, made explorable',
+    number: '02', category: 'BUSINESS INTELLIGENCE', title: 'IPL data, made explorable',
     description: 'A Power BI dashboard exploring IPL teams, players, and season trends.',
     approach: 'DAX measures and filters support quick player and team comparisons.',
     tools: ['Power BI', 'DAX', 'Data visualization'], href: 'https://github.com/udayzaware27/IPL-Data-Analysis-PowerBI', art: 'ipl',
   },
   {
-    number: '04', category: 'COMPUTER VISION', title: 'VisionFit-AI',
+    number: '03', category: 'COMPUTER VISION', title: 'VisionFit-AI',
     description: 'A computer vision fitness concept built around pose-based exercise tracking.',
     approach: 'YOLO-Pose supports movement recognition and repetition tracking experiments.',
     tools: ['Python', 'YOLO-Pose'], href: 'https://github.com/udayzaware27/VisionFit-AI', art: 'vision',
   },
+  {
+    number: '04', category: 'SQL / DATA MODELLING', title: 'Online bookstore analysis',
+    description: 'A PostgreSQL case study exploring bookstore customers, orders, and revenue.',
+    approach: 'Joins, subqueries, and aggregates answer practical business questions.',
+    tools: ['PostgreSQL', 'SQL', 'Subqueries'], href: 'https://github.com/udayzaware27/SQL_Online_Bookstore_Analysis', art: 'database',
+  }
+
+
 ]
 
 const projectVisuals: Record<string, { src: string; label: string }> = {
@@ -257,7 +260,7 @@ function Projects() {
   return (
     <section className="projects section-space" id="projects">
       <div className="page-wrap">
-        <SectionHeading index="02" label="SELECTED PROJECTS" title={<>Small questions.<br /><em>Useful answers.</em></>} detail="A few things I&apos;ve built while learning analytics, databases, BI, and vision." />
+        <SectionHeading index="02" label="SELECTED PROJECTS" title={<>Small questions.<br /><em>Useful answers.</em></>} detail="A few things I&apos;ve built while learning  artificial intelligence, analytics, databases, BI, and computer vision." />
         <div className="project-list">
           {projects.map((project, index) => (
             <article
@@ -305,8 +308,8 @@ function Experience() {
         <div className="experience-main">
           <p className="experience-kicker">AI INTERNSHIP <span className="status-dot" /> COMPLETED · PUNE, INDIA</p>
           <h3>AI Intern <span>at</span><br />AI Unika Technologies Pvt. Ltd.</h3>
-          <p className="experience-description">Performed image annotation and labeling for AI model training, prepared and organized datasets, and maintained annotation accuracy and quality standards across computer vision monitoring workflows.</p>
-          <div className="experience-details"><span><Check aria-hidden="true" /> Object identification, categorization, and masking</span><span><Check aria-hidden="true" /> Image annotation, labeling, and dataset quality assurance</span><span><Check aria-hidden="true" /> Object detection and tracking with Python, YOLO, and Roboflow</span><span><Check aria-hidden="true" /> Pre-trained YOLO model testing and workflow evaluation</span></div>
+          <p className="experience-description">Contributed to AI model development through dataset preparation, validation, object identification, categorization, and masking. Worked with Python, YOLO, and Roboflow on object detection, tracking, model training, and evaluation. Contributed to Computer Vision projects involving road defect detection, city monitoring, vehicle detection for toll systems, and PPE detection.</p>
+          <div className="experience-details"><span><Check aria-hidden="true" /> Performed object identification, classification, and masking.</span><span><Check aria-hidden="true" /> Prepared and validated datasets for model training.</span><span><Check aria-hidden="true" /> Built object detection and tracking workflows using Python, YOLO, OpenCV, and Roboflow.</span><span><Check aria-hidden="true" /> Trained YOLO models and evaluated performance using key metrics.</span></div><span><Check aria-hidden="true" /> Documented project workflows, model results, and technical findings through structured reports.</span></div>
         </div>
       </article>
     </section>
@@ -317,11 +320,11 @@ const skillGroups = [
   { name: 'Programming & Python', items: ['Python', 'NumPy', 'Pandas'] },
   { name: 'Data Analytics', items: ['Data cleaning', 'Data preprocessing', 'EDA', 'Data aggregation'] },
   { name: 'SQL & Databases', items: ['SQL', 'PostgreSQL', 'Relational databases', 'Joins', 'Subqueries', 'CTEs', 'Window functions', 'Aggregate functions'] },
-  { name: 'Excel & Data Prep', items: ['Advanced Microsoft Excel', 'Power Query', 'Pivot tables', 'KPI calculations'] },
-  { name: 'Business Intelligence', items: ['Power BI', 'DAX', 'Interactive dashboards', 'Data visualization'] },
+  { name: 'Data Visualization', items: ['Matplotlib', 'Seaborn'] },
+  { name: 'Business Intelligence & Excel', items: ['Power BI', 'DAX', 'Interactive dashboards', 'Microsoft Excel', 'Power Query', 'Pivot tables', 'KPI calculations'] },
   { name: 'Machine Learning', items: ['Machine learning fundamentals', 'Scikit-learn', 'Model evaluation'] },
   { name: 'Computer Vision', items: ['OpenCV', 'YOLO', 'Roboflow', 'Image preprocessing', 'Object detection', 'Object tracking', 'Object labeling', 'Dataset preparation'] },
-  { name: 'Tools & Workflow', items: ['Git', 'GitHub', 'pgAdmin', 'VS Code'] },
+  { name: 'Tools & Workflow', items: ['Git', 'GitHub', 'pgAdmin', 'VS Code', 'Jupyter Notebook'] },
 ]
 
 function SkillsMarquee() {
@@ -433,7 +436,7 @@ function Contact() {
           <div className="contact-copy reveal-item">
             <p className="section-label"><span>07</span><i /> SAY HELLO</p>
             <h2>Have a good<br />question? <em>Let&apos;s talk.</em></h2>
-            <p>I&apos;m open to conversations about data, practical AI, internships, and projects worth learning from.</p>
+            <p>I&apos;m open to conversations about Data, AI & Computer Vision, Internships, and Projects worth learning from.</p>
           </div>
 
           <div className="contact-methods reveal-item" role="group" aria-label="Contact details">
@@ -455,7 +458,7 @@ function Contact() {
             <p>Have an idea, role, or project in mind? Share a few details and we can explore how to work together.</p>
             <ul>
               <li>Data &amp; analytics</li>
-              <li>Practical AI / computer vision</li>
+              <li>AI &amp; computer vision</li>
               <li>Internships &amp; projects</li>
             </ul>
             <nav className="contact-social-links" aria-label="Social profiles">

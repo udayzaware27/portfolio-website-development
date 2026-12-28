@@ -30,3 +30,6 @@ Thumbs.db
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# npm lockfile is unused in this pnpm project
+package-lock.json

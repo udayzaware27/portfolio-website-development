@@ -1,7 +1,6 @@
 'use client'
 
 import Image from 'next/image'
-import dynamic from 'next/dynamic'
 import { motion, useReducedMotion } from 'framer-motion'
 import IplDashboardPreview from '@/components/ipl-dashboard-preview'
 import InteractiveEffects from '@/components/interactive-effects'
@@ -17,16 +16,12 @@ import {
   Eye,
   FileText,
   Mail,
+  MapPin,
   Menu,
   Phone,
   Send,
   X,
 } from 'lucide-react'
-
-const Hero3DScene = dynamic(() => import('@/components/hero-3d-scene'), {
-  ssr: false,
-  loading: () => <div className="hero-scene-loading" role="status">Loading interactive data field…</div>,
-})
 
 const profile = {
   github: 'https://github.com/udayzaware27',
@@ -97,7 +92,7 @@ function Header() {
       </nav>
       <a className="brand" href="#home" aria-label="Udaykumar Zaware, home">
         <span className="brand-mark">UZ</span>
-        <span className="brand-name">DATA · COMPUTER VISION · ENGINEERING</span>
+        <span className="brand-name">DATA · COMPUTER VISION · AI</span>
       </a>
       <button
         className="menu-toggle"
@@ -120,10 +115,10 @@ function Hero() {
       <div className="hero-atmosphere" aria-hidden="true"><span /><span /><span /><span /><span /><span /></div>
       <div className="hero-copy">
         <p className="eyebrow"><span className="eyebrow-mark" /> COMPUTER ENGINEERING STUDENT</p>
-        <h1 className="font-serif">Hi, I&apos;m<br /><em>Udaykumar</em><br /><em>Zaware.</em></h1>
+        <h1>Hi, I&apos;m<br /><em>Udaykumar</em><br /><em>Zaware.</em></h1>
         <h2 className="hero-role">Data Analytics <span>·</span> AI &amp; Computer Vision</h2>
         <p className="hero-intro">
-          I turn raw data into clear insights and practical dashboards. I also work on computer vision projects involving image annotation, detection, tracking, and model evaluation.
+          I turn raw data into clear insights and practical dashboards. I also develop Computer Vision solutions involving object detection, tracking, model training, and evaluation using Python, openCV and YOLO.
         </p>
         <div className="hero-actions">
           <a className="button button-primary" href="#projects">See my work <ArrowDownRight aria-hidden="true" /></a>
@@ -132,10 +127,27 @@ function Hero() {
         </div>
       </div>
       <div className="hero-visual-wrap">
-        <Hero3DScene />
+        <article className="profile-card">
+          <div className="profile-summary">
+            <div className="profile-monogram" aria-hidden="true">UZ</div>
+            <div className="profile-copy">
+              <h2>Udaykumar Zaware</h2>
+              <p>Computer Engineering Student</p>
+              <span className="profile-location"><MapPin aria-hidden="true" />Pune, India</span>
+            </div>
+          </div>
+          <div className="code-card" aria-label="A snapshot of my work">
+            <div className="code-titlebar"><span className="window-dots"><i /><i /><i /></span><span>about-me.js</span><span className="code-titlebar-note">A QUICK INTRO</span></div>
+            <pre><code><span className="code-keyword">const</span> profile = {'{'}<br />  name: <span className="code-string">&quot;Udaykumar Nandkumar Zaware&quot;</span>,<br />  location: <span className="code-string">&quot;Pune, India&quot;</span>,<br />  technologies: [<br />    <span className="code-string">&quot;SQL&quot;</span>, <span className="code-string">&quot;Power BI&quot;</span>, <span className="code-string">&quot;Python&quot;</span>,<br />    <span className="code-string">&quot;Pandas&quot;</span>, <span className="code-string">&quot;YOLO&quot;</span>, <span className="code-string">&quot;OpenCV&quot;</span>,<br />    <span className="code-string">&quot;ML Fundamentals&quot;</span>, <span className="code-string">&quot;NumPy&quot;</span><br />  ]<br />{'}'}</code></pre>
+          </div>
+          <div className="profile-links">
+            <a href={profile.github} target="_blank" rel="noreferrer"><span>GitHub</span><ArrowUpRight aria-hidden="true" /></a>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer"><span>LinkedIn</span><ArrowUpRight aria-hidden="true" /></a>
+          </div>
+        </article>
       </div>
       <a className="hero-scroll" href="#about"><span>SCROLL TO EXPLORE</span><ArrowDown aria-hidden="true" /></a>
-      <span className="hero-index">PORTFOLIO <b>·</b> 2026</span>
+      <SkillsMarquee />
     </section>
   )
 }
@@ -183,26 +195,26 @@ function About() {
 const projects = [
   {
     number: '01', category: 'DATA ANALYTICS', title: 'Sales dashboard, end to end',
-    description: 'An interactive Excel dashboard built from raw transactional data, with Power Query transformations and KPI-driven reports for regional, category, city, and monthly trends.',
-    approach: 'The dashboard presents KPIs for ₹2.26L in total sales, 413 transactions, 1,002 units sold, and an average sale of ₹548 per transaction, alongside dynamic visual summaries.',
+    description: 'An Excel dashboard revealing sales patterns across regions, products, and months.',
+    approach: 'Power Query, Pivot Tables, and KPI views turn raw transactions into clear trends.',
     tools: ['Excel', 'Power Query', 'Pivot Tables'], href: 'https://github.com/udayzaware27/EXCEL-End-To-End-Dashboard', art: 'sales',
   },
   {
     number: '02', category: 'SQL / DATA MODELLING', title: 'Online bookstore analysis',
-    description: 'A PostgreSQL case study examining customers, books, orders, and sales through relational queries and structured business questions.',
-    approach: 'The analysis applies JOINs, subqueries, GROUP BY, HAVING, and aggregate functions to review revenue, top-selling books, customer behavior, and category performance.',
+    description: 'A PostgreSQL case study exploring bookstore customers, orders, and revenue.',
+    approach: 'Joins, subqueries, and aggregates answer practical business questions.',
     tools: ['PostgreSQL', 'SQL', 'Subqueries'], href: 'https://github.com/udayzaware27/SQL_Online_Bookstore_Analysis', art: 'database',
   },
   {
     number: '03', category: 'BUSINESS INTELLIGENCE', title: 'IPL data, made explorable',
-    description: 'An interactive Power BI dashboard analyzing team performance, leading run scorers and wicket takers, seasonal trends, and toss decisions.',
-    approach: 'DAX-based metrics and season filters connect the IPL dataset to KPI cards and comparison views for player and team performance.',
+    description: 'A Power BI dashboard exploring IPL teams, players, and season trends.',
+    approach: 'DAX measures and filters support quick player and team comparisons.',
     tools: ['Power BI', 'DAX', 'Data visualization'], href: 'https://github.com/udayzaware27/IPL-Data-Analysis-PowerBI', art: 'ipl',
   },
   {
     number: '04', category: 'COMPUTER VISION', title: 'VisionFit-AI',
-    description: 'A computer-vision fitness trainer concept exploring pose-based exercise recognition, repetition counting, and form feedback with YOLO-Pose.',
-    approach: 'The prototype direction connects pose detection to exercise-specific tracking logic. Form assessment is presented as a project goal, not as a clinically validated coaching system.',
+    description: 'A computer vision fitness concept built around pose-based exercise tracking.',
+    approach: 'YOLO-Pose supports movement recognition and repetition tracking experiments.',
     tools: ['Python', 'YOLO-Pose'], href: 'https://github.com/udayzaware27/VisionFit-AI', art: 'vision',
   },
 ]
@@ -272,9 +284,8 @@ function Projects() {
                 <div className="project-meta"><span>{project.number} / 04</span><span>{project.category}</span></div>
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
-                <p className="project-approach"><span>PROCESS NOTE</span>{project.approach}</p>
                 <div className="tag-list">{project.tools.map(tool => <span key={tool}>{tool}</span>)}</div>
-                <a className="project-link" href={project.href} target="_blank" rel="noreferrer">View project on GitHub <ArrowUpRight aria-hidden="true" /></a>
+                <a className="project-link" href={project.href} target="_blank" rel="noreferrer">View on GitHub <ArrowUpRight aria-hidden="true" /></a>
               </div>
             </article>
           ))}
@@ -312,6 +323,11 @@ const skillGroups = [
   { name: 'Computer Vision', items: ['OpenCV', 'YOLO', 'Roboflow', 'Image preprocessing', 'Object detection', 'Object tracking', 'Object labeling', 'Dataset preparation'] },
   { name: 'Tools & Workflow', items: ['Git', 'GitHub', 'pgAdmin', 'VS Code'] },
 ]
+
+function SkillsMarquee() {
+  const tickerSkills = skillGroups.flatMap((group) => group.items).filter((skill, index, all) => all.indexOf(skill) === index)
+  return <div className="skills-marquee" aria-label="Skills"><div className="skills-marquee-track" aria-hidden="true">{[0, 1].map(copy => <div className="skills-marquee-set" key={copy}>{tickerSkills.map(skill => <span className="skills-marquee-item" key={`${copy}-${skill}`}>{skill}</span>)}</div>)}</div></div>
+}
 
 function Skills() {
   return (

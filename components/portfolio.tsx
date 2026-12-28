@@ -123,7 +123,7 @@ function Hero() {
         <div className="hero-actions">
           <a className="button button-primary" href="#projects">See my work <ArrowDownRight aria-hidden="true" /></a>
           <a className="button button-outline" href="#contact">Get in touch <ArrowUpRight aria-hidden="true" /></a>
-          <a className="button button-resume" href="https://drive.google.com/file/d/11wCSSbmobhnm0y3DqAI-Sk2cBXSA90my/view?usp=sharing" target="_blank" rel="noopener noreferrer"><FileText aria-hidden="true" /> Resume <ArrowUpRight aria-hidden="true" /></a>
+          <a className="button button-resume" href="https://drive.google.com/file/d/11wCSSbmobhnm0y3DqAI-Sk2cBXSA90my/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="View résumé (opens in a new tab)"><FileText aria-hidden="true" /> Resume <ArrowUpRight aria-hidden="true" /></a>
         </div>
       </div>
       <div className="hero-visual-wrap">
@@ -309,7 +309,7 @@ function Experience() {
           <p className="experience-kicker">AI INTERNSHIP <span className="status-dot" /> COMPLETED · PUNE, INDIA</p>
           <h3>AI Intern <span>at</span><br />AI Unika Technologies Pvt. Ltd.</h3>
           <p className="experience-description">Contributed to AI model development through dataset preparation, validation, object identification, categorization, and masking. Worked with Python, YOLO, and Roboflow on object detection, tracking, model training, and evaluation. Contributed to Computer Vision projects involving road defect detection, city monitoring, vehicle detection for toll systems, and PPE detection.</p>
-          <div className="experience-details"><span><Check aria-hidden="true" /> Performed object identification, classification, and masking.</span><span><Check aria-hidden="true" /> Prepared and validated datasets for model training.</span><span><Check aria-hidden="true" /> Built object detection and tracking workflows using Python, YOLO, OpenCV, and Roboflow.</span><span><Check aria-hidden="true" /> Trained YOLO models and evaluated performance using key metrics.</span></div><span><Check aria-hidden="true" /> Documented project workflows, model results, and technical findings through structured reports.</span></div>
+          <div className="experience-details"><span><Check aria-hidden="true" /> Performed object identification, classification, and masking.</span><span><Check aria-hidden="true" /> Prepared and validated datasets for model training.</span><span><Check aria-hidden="true" /> Built object detection and tracking workflows using Python, YOLO, OpenCV, and Roboflow.</span><span><Check aria-hidden="true" /> Trained YOLO models and evaluated performance using key metrics.</span><span><Check aria-hidden="true" /> Documented project workflows, model results, and technical findings through structured reports.</span></div>
         </div>
       </article>
     </section>

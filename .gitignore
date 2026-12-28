@@ -6,6 +6,7 @@
 # next.js
 /.next/
 /out/
+/AGENTS.md
 
 # production
 /build
@@ -16,6 +17,10 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
+# local OS files
+.DS_Store
+Thumbs.db
+
 # env files
 .env*
 
@@ -25,3 +30,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# npm lockfile is unused in this pnpm project
+package-lock.json

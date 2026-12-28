@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { motion, useReducedMotion } from 'framer-motion'
 import IplDashboardPreview from '@/components/ipl-dashboard-preview'
 import InteractiveEffects from '@/components/interactive-effects'
+import GitHubDashboard from '@/components/github-dashboard'
 import { useEffect, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react'
 import {
   ArrowDown,
@@ -13,6 +14,7 @@ import {
   Check,
   Database,
   Eye,
+  FileText,
   Mail,
   MapPin,
   Menu,
@@ -52,11 +54,29 @@ function Header() {
     return () => window.removeEventListener('keydown', closeOnEscape)
   }, [])
 
+  useEffect(() => {
+    if (!menuOpen) return
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    function closeMenuOnWideScreen() {
+      if (window.innerWidth > 760) setMenuOpen(false)
+    }
+
+    window.addEventListener('resize', closeMenuOnWideScreen)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('resize', closeMenuOnWideScreen)
+    }
+  }, [menuOpen])
+
   const leftNavigation = ['About', 'Experience', 'Projects']
-  const rightNavigation = ['Skills', 'Education', 'Contact']
+  const rightNavigation = ['GitHub', 'Skills', 'Education', 'Contact']
 
   return (
     <header className="site-header">
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <nav id="primary-navigation" className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
         <div className="nav-group nav-group-left">
           {leftNavigation.map((item) => (
@@ -72,7 +92,7 @@ function Header() {
       </nav>
       <a className="brand" href="#home" aria-label="Udaykumar Zaware, home">
         <span className="brand-mark">UZ</span>
-        <span className="brand-name">DATA · COMPUTER VISION · ENGINEERING</span>
+        <span className="brand-name">DATA · COMPUTER VISION · AI</span>
       </a>
       <button
         className="menu-toggle"
@@ -96,14 +116,14 @@ function Hero() {
       <div className="hero-copy">
         <p className="eyebrow"><span className="eyebrow-mark" /> COMPUTER ENGINEERING STUDENT</p>
         <h1>Hi, I&apos;m<br /><em>Udaykumar</em><br /><em>Zaware.</em></h1>
-        <h2 className="hero-role">Data Analytics <span>·</span> AI-Computer Vision</h2>
+        <h2 className="hero-role">Data Analytics <span>·</span> AI &amp; Computer Vision</h2>
         <p className="hero-intro">
-          I turn raw data into actionable insights and build clear dashboards that reveal patterns. I also explore computer vision through hands-on projects in detection, tracking, and image analysis.
+          I specialize in transforming raw data into meaningful insights and interactive dashboards. I also develop Computer Vision solutions using Python, OpenCV, and YOLO, focusing on object detection, tracking, model training, and evaluation. I enjoy combining analytical thinking with AI to build practical, data-driven solutions.
         </p>
         <div className="hero-actions">
           <a className="button button-primary" href="#projects">See my work <ArrowDownRight aria-hidden="true" /></a>
           <a className="button button-outline" href="#contact">Get in touch <ArrowUpRight aria-hidden="true" /></a>
-          <a className="button button-outline resume-button" href="https://drive.google.com/file/d/11wCSSbmobhnm0y3DqAI-Sk2cBXSA90my/view?usp=sharing" target="_blank" rel="noreferrer" aria-label="View résumé (opens in a new tab)">View résumé <ArrowUpRight aria-hidden="true" /></a>
+          <a className="button button-resume" href="https://drive.google.com/file/d/11wCSSbmobhnm0y3DqAI-Sk2cBXSA90my/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="View résumé (opens in a new tab)"><FileText aria-hidden="true" /> Resume <ArrowUpRight aria-hidden="true" /></a>
         </div>
       </div>
       <div className="hero-visual-wrap">
@@ -118,7 +138,7 @@ function Hero() {
           </div>
           <div className="code-card" aria-label="A snapshot of my work">
             <div className="code-titlebar"><span className="window-dots"><i /><i /><i /></span><span>about-me.js</span><span className="code-titlebar-note">A QUICK INTRO</span></div>
-            <pre><code><span className="code-keyword">const</span> profile = {'{'}<br />  name: <span className="code-string">&quot;Udaykumar Zaware&quot;</span>,<br />  location: <span className="code-string">&quot;Pune, India&quot;</span>,<br />  technologies: [<br />    <span className="code-string">&quot;SQL&quot;</span>, <span className="code-string">&quot;Power BI&quot;</span>, <span className="code-string">&quot;Python&quot;</span>,<br />    <span className="code-string">&quot;Excel&quot;</span>, <span className="code-string">&quot;YOLO&quot;</span>, <span className="code-string">&quot;Power Query&quot;</span><br />  ]<br />{'}'}</code></pre>
+            <pre><code><span className="code-keyword">const</span> profile = {'{'}<br />  name: <span className="code-string">&quot;Udaykumar Nandkumar Zaware&quot;</span>,<br />  location: <span className="code-string">&quot;Pune, India&quot;</span>,<br />  technologies: [<br />    <span className="code-string">&quot;SQL&quot;</span>, <span className="code-string">&quot;Power BI&quot;</span>, <span className="code-string">&quot;Python&quot;</span>,<br />    <span className="code-string">&quot;ML Fundamentals&quot;</span>, <span className="code-string">&quot;YOLO&quot;</span>, <span className="code-string">&quot;OpenCV&quot;</span>,<br />    <span className="code-string">&quot;Pandas&quot;</span>, <span className="code-string">&quot;NumPy&quot;</span><br /> <span className="code-string">&quot;Matplotlib&quot;</span>  ]<br />{'}'}</code></pre>
           </div>
           <div className="profile-links">
             <a href={profile.github} target="_blank" rel="noreferrer"><span>GitHub</span><ArrowUpRight aria-hidden="true" /></a>
@@ -127,7 +147,7 @@ function Hero() {
         </article>
       </div>
       <a className="hero-scroll" href="#about"><span>SCROLL TO EXPLORE</span><ArrowDown aria-hidden="true" /></a>
-      <span className="hero-index">PORTFOLIO <b>·</b> 2026</span>
+      <SkillsMarquee />
     </section>
   )
 }
@@ -142,8 +162,8 @@ function SectionHeading({ index, label, title, detail }: { index: string; label:
 }
 
 const focusAreas = [
-  { icon: <Database aria-hidden="true" />, title: 'Analytics & BI', text: 'Clean, query, and shape data into dashboards and clear business takeaways.' },
-  { icon: <Eye aria-hidden="true" />, title: 'Computer Vision', text: 'Build hands-on experience with image annotation, object detection, tracking, and counting using computer-vision tools.' }
+  { icon: <Database aria-hidden="true" />, title: 'Data Analysis & BI', text: 'Clean, query, and shape data into dashboards and clear business takeaways.' },
+  { icon: <Eye aria-hidden="true" />, title: 'AI & Computer Vision', text: 'Build hands-on experience with image labelling, object detection, tracking, and counting using computer-vision tools.' }
 ]
 
 function About() {
@@ -153,8 +173,9 @@ function About() {
       <div className="about-grid">
         <div className="about-copy reveal-item">
           <p className="about-lede">The interesting work often happens between the data and the decision.</p>
-          <p>I&apos;m studying Computer Engineering at Modern Education Society&apos;s Wadia College of Engineering in Pune. I&apos;m drawn to practical problems: asking better questions of a dataset, making an analysis easier to understand, and exploring how computer vision can be applied in practice.</p>
-          <p>That curiosity currently takes me from SQL and Power BI to Python-based computer vision work with YOLO and Roboflow.</p>
+          <p>I&apos;m a Computer Engineering student at Modern Education Society's Wadia College of Engineering, Pune, graduating in 2027. I enjoy solving practical problems through data analysis, from cleaning and exploring datasets to developing meaningful KPIs and building interactive dashboards that turn complex information into clear, actionable insights.
+
+My experience also extends to Artificial Intelligence and Computer Vision, where I work with Python, NumPy, Pandas, OpenCV, and YOLO. I'm interested in developing practical solutions involving object detection, tracking, dataset preparation, model training, and evaluation using tools such as Roboflow.</p>
           <a className="inline-link" href="#experience">See what I&apos;m learning <ArrowRight aria-hidden="true" /></a>
         </div>
         <div className="focus-list">
@@ -175,28 +196,30 @@ function About() {
 const projects = [
   {
     number: '01', category: 'DATA ANALYTICS', title: 'Sales dashboard, end to end',
-    description: 'A start-to-finish Excel project that takes raw sales data through Power Query cleanup and transformation, then presents the prepared data in an interactive dashboard.',
-    approach: 'The workflow moves from source data to cleaned tables, then to pivot-based summaries and an interactive view. The emphasis is on a repeatable transformation process and readable reporting—not on unverified business impact.',
+    description: 'An Excel dashboard revealing sales patterns across regions, products, and months.',
+    approach: 'Power Query, Pivot Tables, and KPI views turn raw transactions into clear trends.',
     tools: ['Excel', 'Power Query', 'Pivot Tables'], href: 'https://github.com/udayzaware27/EXCEL-End-To-End-Dashboard', art: 'sales',
   },
   {
-    number: '02', category: 'SQL / DATA MODELLING', title: 'Online bookstore analysis',
-    description: 'A PostgreSQL case study exploring a bookstore schema built around customers, books, and orders, with SQL queries that connect records across related tables.',
-    approach: 'The analysis uses joins and relational structure to inspect order and customer data. It demonstrates query design against connected tables; no sales lift or customer behavior conclusions are claimed beyond the repository analysis.',
-    tools: ['PostgreSQL', 'SQL', 'Joins'], href: 'https://github.com/udayzaware27/SQL_Online_Bookstore_Analysis', art: 'database',
-  },
-  {
-    number: '03', category: 'BUSINESS INTELLIGENCE', title: 'IPL data, made explorable',
-    description: 'A Power BI dashboard project that organizes IPL season, team, player, and toss-related data into an explorable visual summary.',
-    approach: 'The project focuses on shaping the tournament data into report views and measures for comparison. Its charts are exploratory summaries, not predictive claims about match outcomes.',
+    number: '02', category: 'BUSINESS INTELLIGENCE', title: 'IPL data, made explorable',
+    description: 'A Power BI dashboard exploring IPL teams, players, and season trends.',
+    approach: 'DAX measures and filters support quick player and team comparisons.',
     tools: ['Power BI', 'DAX', 'Data visualization'], href: 'https://github.com/udayzaware27/IPL-Data-Analysis-PowerBI', art: 'ipl',
   },
   {
-    number: '04', category: 'COMPUTER VISION', title: 'VisionFit-AI',
-    description: 'A computer-vision fitness trainer concept exploring pose-based exercise recognition, repetition counting, and form feedback with YOLO-Pose.',
-    approach: 'The prototype direction connects pose detection to exercise-specific tracking logic. Form assessment is presented as a project goal, not as a clinically validated coaching system.',
+    number: '03', category: 'COMPUTER VISION', title: 'VisionFit-AI',
+    description: 'A computer vision fitness concept built around pose-based exercise tracking.',
+    approach: 'YOLO-Pose supports movement recognition and repetition tracking experiments.',
     tools: ['Python', 'YOLO-Pose'], href: 'https://github.com/udayzaware27/VisionFit-AI', art: 'vision',
   },
+  {
+    number: '04', category: 'SQL / DATA MODELLING', title: 'Online bookstore analysis',
+    description: 'A PostgreSQL case study exploring bookstore customers, orders, and revenue.',
+    approach: 'Joins, subqueries, and aggregates answer practical business questions.',
+    tools: ['PostgreSQL', 'SQL', 'Subqueries'], href: 'https://github.com/udayzaware27/SQL_Online_Bookstore_Analysis', art: 'database',
+  }
+
+
 ]
 
 const projectVisuals: Record<string, { src: string; label: string }> = {
@@ -218,7 +241,15 @@ function ProjectArtwork({ type }: { type: string }) {
 
   return (
     <div className="project-art" aria-hidden="true">
-      <Image src={visual.src} alt="" fill sizes="(max-width: 760px) 100vw, 50vw" className="project-photo" />
+      <Image
+        src={visual.src}
+        alt=""
+        fill
+        sizes="(max-width: 760px) 100vw, 50vw"
+        className="project-photo"
+        loading={type === 'sales' ? 'eager' : 'lazy'}
+        fetchPriority={type === 'sales' ? 'high' : 'auto'}
+      />
       {type === 'vision' && <div className="vision-tracking" aria-hidden="true"><span className="vision-box vision-box-one" /><span className="vision-box vision-box-two" /><span className="vision-scan" /></div>}
       <span className="project-art-label">{visual.label}</span>
     </div>
@@ -229,10 +260,26 @@ function Projects() {
   return (
     <section className="projects section-space" id="projects">
       <div className="page-wrap">
-        <SectionHeading index="02" label="SELECTED PROJECTS" title={<>Small questions.<br /><em>Useful answers.</em></>} detail="A few things I&apos;ve built while learning analytics, databases, BI, and vision." />
+        <SectionHeading index="02" label="SELECTED PROJECTS" title={<>Small questions.<br /><em>Useful answers.</em></>} detail="A few things I&apos;ve built while learning  artificial intelligence, analytics, databases, BI, and computer vision." />
         <div className="project-list">
           {projects.map((project, index) => (
-            <article className="project-card reveal-item" key={project.number} style={{ '--stagger': `${index * 80}ms` } as CSSProperties}>
+            <article
+              className="project-card reveal-item"
+              key={project.number}
+              style={{ '--stagger': `${index * 80}ms` } as CSSProperties}
+              onPointerMove={(event) => {
+                if (event.pointerType !== 'mouse') return
+                const bounds = event.currentTarget.getBoundingClientRect()
+                const x = (event.clientX - bounds.left) / bounds.width
+                const y = (event.clientY - bounds.top) / bounds.height
+                event.currentTarget.style.setProperty('--project-tilt-x', `${(0.5 - y) * 3}deg`)
+                event.currentTarget.style.setProperty('--project-tilt-y', `${(x - 0.5) * 4}deg`)
+              }}
+              onPointerLeave={(event) => {
+                event.currentTarget.style.removeProperty('--project-tilt-x')
+                event.currentTarget.style.removeProperty('--project-tilt-y')
+              }}
+            >
               <span className="project-hover-label" aria-hidden="true">PROJECT {project.number}</span>
               <span className="project-corner project-corner-tl" aria-hidden="true" /><span className="project-corner project-corner-tr" aria-hidden="true" /><span className="project-corner project-corner-bl" aria-hidden="true" /><span className="project-corner project-corner-br" aria-hidden="true" />
               <ProjectArtwork type={project.art} />
@@ -240,9 +287,8 @@ function Projects() {
                 <div className="project-meta"><span>{project.number} / 04</span><span>{project.category}</span></div>
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
-                <p className="project-approach"><span>PROCESS NOTE</span>{project.approach}</p>
                 <div className="tag-list">{project.tools.map(tool => <span key={tool}>{tool}</span>)}</div>
-                <a className="project-link" href={project.href} target="_blank" rel="noreferrer">View project on GitHub <ArrowUpRight aria-hidden="true" /></a>
+                <a className="project-link" href={project.href} target="_blank" rel="noreferrer">View on GitHub <ArrowUpRight aria-hidden="true" /></a>
               </div>
             </article>
           ))}
@@ -262,8 +308,8 @@ function Experience() {
         <div className="experience-main">
           <p className="experience-kicker">AI INTERNSHIP <span className="status-dot" /> COMPLETED · PUNE, INDIA</p>
           <h3>AI Intern <span>at</span><br />AI Unika Technologies Pvt. Ltd.</h3>
-          <p className="experience-description">Trained and tested computer vision models for real-world monitoring tasks. My work included preparing and annotating image datasets, training detection models, and evaluating their results across PPE compliance, city monitoring, and road-defect monitoring use cases.</p>
-          <div className="experience-details"><span><Check aria-hidden="true" /> Computer vision projects involving object detection and tracking</span><span><Check aria-hidden="true" /> Image annotation, labeling and dataset preparation</span><span><Check aria-hidden="true" /> Computer vision workflows using Python, YOLO and Roboflow</span><span><Check aria-hidden="true" /> Model training, testing and dataset quality checks</span></div>
+          <p className="experience-description">Contributed to AI model development through dataset preparation, validation, object identification, categorization, and masking. Worked with Python, YOLO, and Roboflow on object detection, tracking, model training, and evaluation. Contributed to Computer Vision projects involving road defect detection, city monitoring, vehicle detection for toll systems, and PPE detection.</p>
+          <div className="experience-details"><span><Check aria-hidden="true" /> Performed object identification, classification, and masking.</span><span><Check aria-hidden="true" /> Prepared and validated datasets for model training.</span><span><Check aria-hidden="true" /> Built object detection and tracking workflows using Python, YOLO, OpenCV, and Roboflow.</span><span><Check aria-hidden="true" /> Trained YOLO models and evaluated performance using key metrics.</span><span><Check aria-hidden="true" /> Documented project workflows, model results, and technical findings through structured reports.</span></div>
         </div>
       </article>
     </section>
@@ -271,19 +317,26 @@ function Experience() {
 }
 
 const skillGroups = [
-  { name: 'Data & SQL', items: ['SQL', 'PostgreSQL', 'Joins', 'Data cleaning'] },
-  { name: 'Excel & data prep', items: ['Excel', 'Formulas', 'Charts', 'Pivot tables', 'Pivot charts', 'Lookup functions', 'Power Query', 'Data transformation', 'Dataset preparation'] },
-  { name: 'Business intelligence', items: ['Power BI', 'DAX', 'Dashboards', 'Data visualization'] },
-  { name: 'Python & data', items: ['Python', 'Data processing', 'Scripting'] },
-  { name: 'Computer vision', items: ['YOLO', 'Roboflow', 'Image annotation', 'Object detection', 'Object tracking', 'Masking & counting', 'Model training', 'Model testing'] },
-  { name: 'Tools & workflow', items: ['Git', 'GitHub', 'pgAdmin', 'VS Code'] },
+  { name: 'Programming & Python', items: ['Python', 'NumPy', 'Pandas'] },
+  { name: 'Data Analytics', items: ['Data cleaning', 'Data preprocessing', 'EDA', 'Data aggregation'] },
+  { name: 'SQL & Databases', items: ['SQL', 'PostgreSQL', 'Relational databases', 'Joins', 'Subqueries', 'CTEs', 'Window functions', 'Aggregate functions'] },
+  { name: 'Data Visualization', items: ['Matplotlib', 'Seaborn'] },
+  { name: 'Business Intelligence & Excel', items: ['Power BI', 'DAX', 'Interactive dashboards', 'Microsoft Excel', 'Power Query', 'Pivot tables', 'KPI calculations'] },
+  { name: 'Machine Learning', items: ['Machine learning fundamentals', 'Scikit-learn', 'Model evaluation'] },
+  { name: 'Computer Vision', items: ['OpenCV', 'YOLO', 'Roboflow', 'Image preprocessing', 'Object detection', 'Object tracking', 'Object labeling', 'Dataset preparation'] },
+  { name: 'Tools & Workflow', items: ['Git', 'GitHub', 'pgAdmin', 'VS Code', 'Jupyter Notebook'] },
 ]
+
+function SkillsMarquee() {
+  const tickerSkills = skillGroups.flatMap((group) => group.items).filter((skill, index, all) => all.indexOf(skill) === index)
+  return <div className="skills-marquee" aria-label="Skills"><div className="skills-marquee-track" aria-hidden="true">{[0, 1].map(copy => <div className="skills-marquee-set" key={copy}>{tickerSkills.map(skill => <span className="skills-marquee-item" key={`${copy}-${skill}`}>{skill}</span>)}</div>)}</div></div>
+}
 
 function Skills() {
   return (
     <section className="skills section-space" id="skills">
       <div className="page-wrap">
-        <SectionHeading index="04" label="TOOLS I REACH FOR" title={<>A growing <em>toolkit.</em></>} detail="Grouped by the kind of work I use them for—not by an arbitrary skill score." />
+        <SectionHeading index="05" label="TOOLS I REACH FOR" title={<>A growing <em>toolkit.</em></>} detail="Eight practical skill areas, from data analysis and dashboards to computer vision." />
         <div className="skill-grid">
           {skillGroups.map((group, index) => (
             <article className="skill-card reveal-item" key={group.name} style={{ '--stagger': `${index * 90}ms` } as CSSProperties}>
@@ -308,11 +361,11 @@ const certifications = [
 function Education() {
   return (
     <section className="education section-space page-wrap" id="education">
-      <SectionHeading index="05" label="EDUCATION & COURSES" title={<>Learning is the <em>long game.</em></>} />
+      <SectionHeading index="06" label="EDUCATION & COURSES" title={<>Learning is the <em>long game.</em></>} />
       <div className="education-grid">
         <div className="education-list">
           <article className="education-item reveal-item"><span className="education-years">2023 — 2027</span><div><span className="education-type">BACHELOR OF ENGINEERING</span><h3>Computer Engineering</h3><p>Modern Education Society&apos;s Wadia College of Engineering, Pune</p><small>Savitribai Phule Pune University</small></div></article>
-          <article className="education-item reveal-item"><span className="education-years">2023</span><div><span className="education-type">HIGHER SECONDARY · SCIENCE (PCM)</span><h3>Kondiram Sadashiv Kshirsagar Junior College (Arts)</h3><p>Bhigwan, Maharashtra</p></div></article>
+          <article className="education-item reveal-item"><span className="education-years">2023</span><div><span className="education-type">HIGHER SECONDARY · SCIENCE (PCM)</span><h3>Kondiram Sadashiv Kshirsagar Junior College</h3><p>Bhigwan, Indapur, Pune</p></div></article>
         </div>
         <div className="cert-list reveal-item"><div className="cert-heading"><span>COMPLETED COURSES</span><span>04</span></div>{certifications.map((item, index) => <a className="cert-item" key={item.title} href={item.href} target="_blank" rel="noreferrer" aria-label={`View certificate: ${item.title}`}><span>0{index + 1}</span><p>{item.title}</p><ArrowUpRight aria-hidden="true" /></a>)}</div>
       </div>
@@ -381,9 +434,9 @@ function Contact() {
       <div className="page-wrap contact-inner">
         <div className="contact-summary">
           <div className="contact-copy reveal-item">
-            <p className="section-label"><span>06</span><i /> SAY HELLO</p>
+            <p className="section-label"><span>07</span><i /> SAY HELLO</p>
             <h2>Have a good<br />question? <em>Let&apos;s talk.</em></h2>
-            <p>I&apos;m open to conversations about data, practical AI, internships, and projects worth learning from.</p>
+            <p>I&apos;m open to conversations about Data, AI & Computer Vision, Internships, and Projects worth learning from.</p>
           </div>
 
           <div className="contact-methods reveal-item" role="group" aria-label="Contact details">
@@ -405,7 +458,7 @@ function Contact() {
             <p>Have an idea, role, or project in mind? Share a few details and we can explore how to work together.</p>
             <ul>
               <li>Data &amp; analytics</li>
-              <li>Practical AI / computer vision</li>
+              <li>AI &amp; computer vision</li>
               <li>Internships &amp; projects</li>
             </ul>
             <nav className="contact-social-links" aria-label="Social profiles">
@@ -460,7 +513,7 @@ function Contact() {
 }
 
 function Footer() {
-  return <footer className="site-footer page-wrap"><a className="brand" href="#home"><span className="brand-mark">uz<span>.</span></span><span className="brand-name">UDAYKUMAR Zaware</span></a><p>Built with curiosity in Pune, India.</p><a className="back-top" href="#home">BACK TO TOP <ArrowUpRight aria-hidden="true" /></a><small>© {new Date().getFullYear()} Udaykumar Zaware</small></footer>
+  return <footer className="site-footer page-wrap"><a className="brand" href="#home" aria-label="Udaykumar Zaware, back to top"><span className="brand-mark">UZ</span><span className="brand-name">DATA · COMPUTER VISION · ENGINEERING</span></a><p>Built with curiosity in Pune, India.</p><a className="back-top" href="#home">BACK TO TOP <ArrowUpRight aria-hidden="true" /></a><small>© {new Date().getFullYear()} Udaykumar Zaware</small></footer>
 }
 
 export default function Portfolio() {
@@ -503,5 +556,5 @@ export default function Portfolio() {
     }
   }, [])
 
-  return <><InteractiveEffects /><Header /><main><Hero /><About /><Projects /><Experience /><Skills /><Education /><Contact /></main><Footer /></>
+  return <><InteractiveEffects /><Header /><main id="main-content"><Hero /><About /><Projects /><Experience /><GitHubDashboard /><Skills /><Education /><Contact /></main><Footer /></>
 }

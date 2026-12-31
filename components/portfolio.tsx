@@ -92,7 +92,7 @@ function Header() {
       </nav>
       <a className="brand" href="#home" aria-label="Udaykumar Zaware, home">
         <span className="brand-mark">UZ</span>
-        <span className="brand-name">DATA · AI · COMPUTER VISION </span>
+        <span className="brand-name">DATA · AI  COMPUTER VISION </span>
       </a>
       <button
         className="menu-toggle"
@@ -162,8 +162,8 @@ function SectionHeading({ index, label, title, detail }: { index: string; label:
 }
 
 const focusAreas = [
-  { icon: <Eye aria-hidden="true" />, title: 'AI & Computer Vision', text: 'Build hands-on experience with image annotation, object detection, tracking, and counting using computer-vision tools.' }
-  { icon: <Database aria-hidden="true" />, title: 'Analytics & BI', text: 'Clean, query, and shape data into dashboards and clear business takeaways.' },  
+  { icon: <Eye aria-hidden="true" />, title: 'AI & Computer Vision', text: 'Build hands-on experience with image annotation, object detection, tracking, and counting using computer-vision tools.' },
+  { icon: <Database aria-hidden="true" />, title: 'Analytics & BI', text: 'Clean, query, and shape data into dashboards and clear business takeaways.' }  
 ]
 
 function About() {

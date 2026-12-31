@@ -92,7 +92,7 @@ function Header() {
       </nav>
       <a className="brand" href="#home" aria-label="Udaykumar Zaware, home">
         <span className="brand-mark">UZ</span>
-        <span className="brand-name">DATA · COMPUTER VISION · AI</span>
+        <span className="brand-name">DATA · AI · COMPUTER VISION </span>
       </a>
       <button
         className="menu-toggle"
@@ -116,9 +116,9 @@ function Hero() {
       <div className="hero-copy">
         <p className="eyebrow"><span className="eyebrow-mark" /> COMPUTER ENGINEERING STUDENT</p>
         <h1>Hi, I&apos;m<br /><em>Udaykumar</em><br /><em>Zaware.</em></h1>
-        <h2 className="hero-role">Data Analytics <span>·</span> AI &amp; Computer Vision</h2>
+        <h2 className="hero-role">AI &amp; Computer Vision <span>·</span> Data Analytics</h2>
         <p className="hero-intro">
-          I turn raw data into clear insights and practical dashboards. I also develop Computer Vision solutions involving object detection, tracking, model training, and evaluation using Python, openCV and YOLO.
+          I develop Computer Vision solutions involving object detection, tracking, model training, and evaluation using Python, openCV and YOLO. I also turn raw data into clear insights and practical dashboards.
         </p>
         <div className="hero-actions">
           <a className="button button-primary" href="#projects">See my work <ArrowDownRight aria-hidden="true" /></a>
@@ -138,7 +138,7 @@ function Hero() {
           </div>
           <div className="code-card" aria-label="A snapshot of my work">
             <div className="code-titlebar"><span className="window-dots"><i /><i /><i /></span><span>about-me.js</span><span className="code-titlebar-note">A QUICK INTRO</span></div>
-            <pre><code><span className="code-keyword">const</span> profile = {'{'}<br />  name: <span className="code-string">&quot;Udaykumar Nandkumar Zaware&quot;</span>,<br />  location: <span className="code-string">&quot;Pune, India&quot;</span>,<br />  technologies: [<br />    <span className="code-string">&quot;SQL&quot;</span>, <span className="code-string">&quot;Power BI&quot;</span>, <span className="code-string">&quot;Python&quot;</span>,<br />    <span className="code-string">&quot;Pandas&quot;</span>, <span className="code-string">&quot;YOLO&quot;</span>, <span className="code-string">&quot;OpenCV&quot;</span>,<br />    <span className="code-string">&quot;ML Fundamentals&quot;</span>, <span className="code-string">&quot;NumPy&quot;</span><br />  ]<br />{'}'}</code></pre>
+            <pre><code><span className="code-keyword">const</span> profile = {'{'}<br />  name: <span className="code-string">&quot;Udaykumar Nandkumar Zaware&quot;</span>,<br />  location: <span className="code-string">&quot;Pune, India&quot;</span>,<br />  technologies: [<br />    <span className="code-string">&quot;Python&quot;</span>, <span className="code-string">&quot;ML Fundamentals&quot;</span>, <span className="code-string">&quot;PostgreSQL&quot;</span>,<br />    <span className="code-string">&quot;Pandas&quot;</span>, <span className="code-string">&quot;Numpy&quot;</span>, <span className="code-string">&quot;Matplotlib&quot;</span>,<br />    <span className="code-string">&quot;Seaborn&quot;</span>, <span className="code-string">&quot;Power BI&quot;</span><br />  ]<br />{'}'}</code></pre>
           </div>
           <div className="profile-links">
             <a href={profile.github} target="_blank" rel="noreferrer"><span>GitHub</span><ArrowUpRight aria-hidden="true" /></a>
@@ -162,8 +162,8 @@ function SectionHeading({ index, label, title, detail }: { index: string; label:
 }
 
 const focusAreas = [
-  { icon: <Database aria-hidden="true" />, title: 'Analytics & BI', text: 'Clean, query, and shape data into dashboards and clear business takeaways.' },
-  { icon: <Eye aria-hidden="true" />, title: 'Computer Vision', text: 'Build hands-on experience with image annotation, object detection, tracking, and counting using computer-vision tools.' }
+  { icon: <Eye aria-hidden="true" />, title: 'AI & Computer Vision', text: 'Build hands-on experience with image annotation, object detection, tracking, and counting using computer-vision tools.' }
+  { icon: <Database aria-hidden="true" />, title: 'Analytics & BI', text: 'Clean, query, and shape data into dashboards and clear business takeaways.' },  
 ]
 
 function About() {
@@ -173,8 +173,8 @@ function About() {
       <div className="about-grid">
         <div className="about-copy reveal-item">
           <p className="about-lede">The interesting work often happens between the data and the decision.</p>
-          <p>I&apos;m studying Computer Engineering at Modern Education Society&apos;s Wadia College of Engineering in Pune, graduating in 2027. I enjoy practical problems: cleaning and exploring data, creating measurable KPIs, and presenting results in dashboards.</p>
-          <p>My experience also extends into Python and computer vision, including NumPy, Pandas, OpenCV, YOLO, Roboflow, image annotation, dataset preparation, and model evaluation.</p>
+          <p>I&apos;m a Computer Engineering student at Modern Education Society's Wadia College of Engineering, Pune, graduating in 2027. I enjoy solving practical problems through data analysis, from cleaning and exploring datasets to developing meaningful KPIs and building interactive dashboards that turn complex information into clear, actionable insights.</p>
+          <p>My experience also extends to Artificial Intelligence and Computer Vision, where I work with Python, NumPy, Pandas, OpenCV, and YOLO. I'm interested in developing practical solutions involving object detection, tracking, dataset preparation, model training, and evaluation using tools such as Roboflow.</p>
           <a className="inline-link" href="#experience">See what I&apos;m learning <ArrowRight aria-hidden="true" /></a>
         </div>
         <div className="focus-list">
@@ -317,11 +317,11 @@ const skillGroups = [
   { name: 'Programming & Python', items: ['Python', 'NumPy', 'Pandas'] },
   { name: 'Data Analytics', items: ['Data cleaning', 'Data preprocessing', 'EDA', 'Data aggregation'] },
   { name: 'SQL & Databases', items: ['SQL', 'PostgreSQL', 'Relational databases', 'Joins', 'Subqueries', 'CTEs', 'Window functions', 'Aggregate functions'] },
-  { name: 'Excel & Data Prep', items: ['Advanced Microsoft Excel', 'Power Query', 'Pivot tables', 'KPI calculations'] },
-  { name: 'Business Intelligence', items: ['Power BI', 'DAX', 'Interactive dashboards', 'Data visualization'] },
+  { name: 'Data visualization', items: ['Matplotlib', 'Seaborn'] },
+  { name: 'Business Intelligence & Excel', items: ['Power BI', 'DAX', 'Interactive dashboards', 'Microsoft Excel', 'Power Query', 'Pivot tables'] },
   { name: 'Machine Learning', items: ['Machine learning fundamentals', 'Scikit-learn', 'Model evaluation'] },
   { name: 'Computer Vision', items: ['OpenCV', 'YOLO', 'Roboflow', 'Image preprocessing', 'Object detection', 'Object tracking', 'Object labeling', 'Dataset preparation'] },
-  { name: 'Tools & Workflow', items: ['Git', 'GitHub', 'pgAdmin', 'VS Code'] },
+  { name: 'Tools & Workflow', items: ['Git', 'GitHub', 'pgAdmin', 'VS Code', 'Jupyter'] },
 ]
 
 function SkillsMarquee() {
@@ -433,7 +433,7 @@ function Contact() {
           <div className="contact-copy reveal-item">
             <p className="section-label"><span>07</span><i /> SAY HELLO</p>
             <h2>Have a good<br />question? <em>Let&apos;s talk.</em></h2>
-            <p>I&apos;m open to conversations about data, practical AI, internships, and projects worth learning from.</p>
+            <p>I&apos;m open to conversations about data, AI, internships, and projects worth learning from.</p>
           </div>
 
           <div className="contact-methods reveal-item" role="group" aria-label="Contact details">
@@ -455,7 +455,7 @@ function Contact() {
             <p>Have an idea, role, or project in mind? Share a few details and we can explore how to work together.</p>
             <ul>
               <li>Data &amp; analytics</li>
-              <li>Practical AI / computer vision</li>
+              <li>AI &amp; computer vision</li>
               <li>Internships &amp; projects</li>
             </ul>
             <nav className="contact-social-links" aria-label="Social profiles">
